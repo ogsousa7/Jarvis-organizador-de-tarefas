@@ -40,6 +40,42 @@ export interface GoalSummaryDTO {
   updatedAt: string;
 }
 
+export type AiInsightSource = "GEMINI" | "HEURISTIC";
+
+export interface CardAiInsightDTO {
+  id: string;
+  cardId: string;
+  summary: string;
+  effort: number;
+  cost: number;
+  potential: number;
+  suggestedSteps: string[];
+  source: AiInsightSource;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type FocusMode = "FOCUS" | "SHORT_BREAK" | "LONG_BREAK";
+export type FocusSessionStatus = "COMPLETED" | "CANCELLED";
+
+export interface FocusSessionDTO {
+  id: string;
+  cardId: string | null;
+  card: {
+    id: string;
+    title: string;
+    status: CardStatus;
+  } | null;
+  mode: FocusMode;
+  plannedMinutes: number;
+  completedMinutes: number;
+  status: FocusSessionStatus;
+  notes: string;
+  startedAt: string;
+  completedAt: string | null;
+  createdAt: string;
+}
+
 export interface CardDTO {
   id: string;
   title: string;
@@ -53,6 +89,7 @@ export interface CardDTO {
   goal: GoalSummaryDTO | null;
   tags: TagDTO[];
   tasks: TaskDTO[];
+  aiInsight: CardAiInsightDTO | null;
   createdAt: string;
   updatedAt: string;
 }

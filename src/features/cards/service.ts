@@ -17,6 +17,7 @@ const cardInclude = {
   tasks: {
     orderBy: [{ position: "asc" }, { createdAt: "asc" }],
   },
+  aiInsight: true,
 } satisfies Prisma.CardInclude;
 
 export type CardWithRelations = Prisma.CardGetPayload<{

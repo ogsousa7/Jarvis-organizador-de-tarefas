@@ -9,6 +9,8 @@ export async function resetTestDatabase(): Promise<void> {
   }
 
   await db.$transaction([
+    db.cardAiInsight.deleteMany(),
+    db.focusSession.deleteMany(),
     db.task.deleteMany(),
     db.card.deleteMany(),
     db.tag.deleteMany(),
