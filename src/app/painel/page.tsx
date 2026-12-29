@@ -5,6 +5,7 @@ import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { DashboardView } from "@/components/dashboard/DashboardView";
 import { listCards } from "@/features/cards/service";
 import { listCategories } from "@/features/categories/service";
+import { getFocusStats } from "@/features/focus/service";
 import { listGoals } from "@/features/goals/service";
 import {
   serializeCard,
@@ -19,10 +20,12 @@ export const metadata: Metadata = {
 async function DashboardDataLoader() {
   await connection();
 
-  const [cards, goals, categories] = await Promise.all([
+  const serverNow = new Date();
+  const [cards, goals, categories, focusStats] = await Promise.all([
     listCards({}),
     listGoals(),
     listCategories(),
+    getFocusStats(serverNow),
   ]);
 
   return (
@@ -30,7 +33,8 @@ async function DashboardDataLoader() {
       cards={cards.map(serializeCard)}
       goals={goals.map(serializeGoal)}
       categories={categories.map(serializeCategory)}
-      serverNowIso={new Date().toISOString()}
+      initialFocusStats={focusStats}
+      serverNowIso={serverNow.toISOString()}
     />
   );
 }

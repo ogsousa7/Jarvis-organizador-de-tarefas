@@ -7,11 +7,15 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  Download,
+  FileJson,
+  FileSpreadsheet,
   Flag,
   Lightbulb,
-  PlayCircle,
+  Timer,
 } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { calculateFocusStats, type FocusStats } from "@/features/focus/stats";
 import { KANBAN_COLUMNS } from "@/lib/constants";
 import {
   cn,
@@ -24,6 +28,7 @@ import type {
   CardDTO,
   CardStatus,
   CategoryDTO,
+  FocusSessionDTO,
   GoalDTO,
 } from "@/types/domain";
 
@@ -31,6 +36,8 @@ export interface DashboardViewProps {
   cards: CardDTO[];
   goals: GoalDTO[];
   categories: CategoryDTO[];
+  initialFocusStats?: FocusStats;
+  initialFocusSessions?: FocusSessionDTO[];
   serverNowIso: string;
 }
 
@@ -46,9 +53,16 @@ export function DashboardView({
   cards,
   goals,
   categories,
+  initialFocusStats,
+  initialFocusSessions = [],
   serverNowIso,
 }: DashboardViewProps) {
   const [now, setNow] = useState<Date>(() => new Date(serverNowIso));
+  const [prevServerNowIso, setPrevServerNowIso] = useState(serverNowIso);
+  if (serverNowIso !== prevServerNowIso) {
+    setPrevServerNowIso(serverNowIso);
+    setNow(new Date(serverNowIso));
+  }
   const [hoveredStatus, setHoveredStatus] = useState<CardStatus | null>(null);
   const [hoveredCategoryId, setHoveredCategoryId] = useState<string | null>(
     null,
@@ -64,6 +78,11 @@ export function DashboardView({
 
   const greeting = getGreetingByHourBr(now);
   const headerDate = formatHeaderDateBr(now);
+
+  const focusStats = useMemo(
+    () => initialFocusStats ?? calculateFocusStats(initialFocusSessions, now),
+    [initialFocusSessions, initialFocusStats, now],
+  );
 
   const stats = useMemo(() => {
     const allTasks = cards.flatMap((card) => card.tasks);
@@ -357,10 +376,10 @@ export function DashboardView({
         </article>
 
         {/* Ideias capturadas na semana */}
-        <article className="xl:col-span-3 h-full rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-3">
+        <article className="xl:col-span-2 h-full rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-3">
           <header className="flex items-center justify-between gap-2">
             <h2 className="text-xs font-medium text-on-surface-variant">
-              Ideias capturadas na semana
+              Ideias na semana
             </h2>
             <Lightbulb
               className="h-[18px] w-[18px] text-primary shrink-0"
@@ -372,7 +391,7 @@ export function DashboardView({
               {stats.capturedThisWeek}
             </p>
             <span className="font-mono text-xs text-on-surface-variant tabular-nums">
-              {stats.totalCards} no total
+              {stats.totalCards} total
             </span>
           </div>
         </article>
@@ -398,24 +417,41 @@ export function DashboardView({
           </div>
         </article>
 
-        {/* Em execução */}
-        <article className="xl:col-span-2 h-full rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-3">
+        {/* Telemetria real de foco */}
+        <article className="xl:col-span-3 h-full rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-3">
           <header className="flex items-center justify-between gap-2">
             <h2 className="text-xs font-medium text-on-surface-variant">
-              Em execução
+              Foco na semana
             </h2>
-            <PlayCircle
+            <Timer
               className="h-[18px] w-[18px] text-primary-container shrink-0"
               aria-hidden="true"
             />
           </header>
-          <div className="flex items-baseline justify-between gap-2">
-            <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
-              {stats.inProgressCount}
-            </p>
-            <span className="font-mono text-xs text-primary tabular-nums">
-              ativos
-            </span>
+          <div className="flex items-end justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <div className="flex items-baseline gap-1.5">
+                <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
+                  {focusStats.focusSessionsThisWeek}
+                </p>
+                <span className="font-mono text-xs text-primary tabular-nums">
+                  {focusStats.focusSessionsThisWeek === 1 ? "bloco" : "blocos"}
+                </span>
+              </div>
+              <span className="font-mono text-[11px] text-on-surface-variant tabular-nums">
+                {focusStats.totalFocusMinutes} min totais
+                {focusStats.currentStreakDays > 0
+                  ? ` • ${focusStats.currentStreakDays}d seq.`
+                  : ""}
+              </span>
+            </div>
+            <Link
+              href="/foco"
+              className="inline-flex items-center gap-1 rounded-sm bg-surface-container-high border border-outline-variant px-2.5 py-1 text-xs font-medium text-primary hover:border-primary/50 transition-colors shrink-0"
+            >
+              <span>Focar</span>
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            </Link>
           </div>
         </article>
       </section>
@@ -752,6 +788,49 @@ export function DashboardView({
           </div>
         )}
       </section>
+
+      {/* Quick Data Export Footer Bar */}
+      <footer
+        aria-label="Exportação de dados"
+        className="rounded-md bg-surface-container-low border border-outline-variant px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div className="flex items-start sm:items-center gap-3">
+          <div className="w-9 h-9 rounded-sm bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0">
+            <Download className="h-4 w-4 text-primary" aria-hidden="true" />
+          </div>
+          <div className="flex flex-col gap-0.5">
+            <h2 className="font-title text-sm font-semibold text-on-surface">
+              Exportar dados do JARVIS
+            </h2>
+            <p className="text-xs text-on-surface-variant">
+              Baixe um snapshot completo em JSON ou a tabela de cartões em CSV
+              pronta para Excel e Pandas.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="/api/export?format=json"
+            download
+            className="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-3.5 py-2 text-xs font-medium hover:border-primary/50 hover:text-primary transition-colors duration-100"
+          >
+            <FileJson className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            <span>Exportar JSON</span>
+          </a>
+          <a
+            href="/api/export?format=csv"
+            download
+            className="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-3.5 py-2 text-xs font-medium hover:border-success/50 hover:text-success transition-colors duration-100"
+          >
+            <FileSpreadsheet
+              className="h-3.5 w-3.5 text-success"
+              aria-hidden="true"
+            />
+            <span>Exportar CSV</span>
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }
