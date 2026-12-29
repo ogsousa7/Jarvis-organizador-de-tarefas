@@ -14,13 +14,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default:
-    "bg-surface-container-high text-on-surface-variant border border-outline-variant",
-  primary: "bg-primary/10 text-primary border border-primary/30",
-  success: "bg-success/10 text-success border border-success/30",
-  warning: "bg-warning/10 text-warning border border-warning/30",
-  danger: "bg-danger/10 text-danger border border-danger/30",
-  mono: "font-mono tabular-nums bg-surface-container-high text-on-surface-variant border border-outline-variant",
+  default: "bg-white/[0.08] text-on-surface-variant border border-outline-variant",
+  primary: "bg-accent/15 text-primary border border-accent/30",
+  success: "bg-success/15 text-success border border-success/25",
+  warning: "bg-warning/15 text-warning border border-warning/25",
+  danger: "bg-danger/15 text-danger border border-danger/25",
+  mono: "font-mono tabular-nums bg-white/[0.07] text-on-surface-variant border border-outline-variant",
 };
 
 export function Badge({
@@ -31,7 +30,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs font-medium leading-4",
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium leading-4",
         variantClasses[variant],
         className,
       )}

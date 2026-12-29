@@ -31,7 +31,7 @@ export function VoiceWaveform({ active }: VoiceWaveformProps) {
             width="3"
             height={height}
             rx="1.5"
-            fill={index % 3 === 0 ? "var(--jarvis-primary)" : "var(--jarvis-primary-container)"}
+            fill={index % 3 === 0 ? "var(--jarvis-cyan)" : "var(--apple-accent)"}
             style={{ originY: "50%" }}
             animate={
               active && !prefersReducedMotion

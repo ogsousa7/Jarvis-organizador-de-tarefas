@@ -652,15 +652,15 @@ export function BoardWorkspace({
   };
 
   return (
-    <div className="flex flex-col gap-5 p-4 sm:p-6 min-h-full">
+    <div className="flex flex-col gap-6 p-5 sm:p-7 min-h-full">
       {/* Page Header */}
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <h1 className="font-headline text-[26px] sm:text-[28px] font-bold leading-9 tracking-tight text-on-surface">
+            <h1 className="font-headline text-[26px] sm:text-[30px] font-bold leading-tight tracking-[-0.02em] text-on-surface">
               Quadro
             </h1>
-            <span className="font-mono text-xs text-primary bg-primary/10 border border-primary/30 px-2.5 py-1 rounded-sm tabular-nums">
+            <span className="text-xs font-medium text-primary bg-accent/15 border border-accent/25 px-3 py-1 rounded-full tabular-nums">
               {activeCardsCount}{" "}
               {activeCardsCount === 1 ? "cartão ativo" : "cartões ativos"}
             </span>
@@ -668,11 +668,11 @@ export function BoardWorkspace({
 
           <div className="flex items-center gap-2">
             <span
-              className="w-1.5 h-1.5 rounded-full bg-primary-container"
+              className="w-2 h-2 rounded-full bg-success"
               aria-hidden="true"
             />
-            <span className="font-mono text-xs text-on-surface-variant">
-              Núcleo JARVIS sincronizado
+            <span className="text-xs text-on-surface-variant">
+              JARVIS sincronizado
             </span>
           </div>
         </div>

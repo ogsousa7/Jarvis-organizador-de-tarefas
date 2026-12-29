@@ -332,32 +332,32 @@ export function QuickCaptureBar({
     : text;
 
   return (
-    <section aria-label="Captura rápida" className="relative flex flex-col gap-2">
+    <section aria-label="Captura rápida" className="relative flex flex-col gap-2.5">
       <form
         onSubmit={handleSubmit}
         className={cn(
-          "rounded-lg bg-surface-container border p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center gap-3 transition-colors duration-100 ease-out",
+          "liquid-glass rounded-2xl p-3 sm:px-4 sm:py-3.5 flex flex-col lg:flex-row lg:items-center gap-3 transition-all duration-150 ease-out",
           isListening || isOrganizing
-            ? "border-primary ring-1 ring-primary/40"
-            : "border-primary/45 focus-within:border-primary",
+            ? "border-accent/70 ring-2 ring-accent/25"
+            : "focus-within:border-accent/70 focus-within:ring-2 focus-within:ring-accent/20",
         )}
       >
         {/* Top Row (Mobile) / Left+Center (Desktop): JARVIS Avatar + Full-width Input */}
-        <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
           <div className="flex items-center gap-2.5 shrink-0">
             <JarvisAvatar size={36} active={isListening || isOrganizing} />
             <div className="hidden sm:flex flex-col">
-              <span className="font-mono text-xs font-medium text-primary leading-tight">
+              <span className="text-xs font-semibold text-on-surface leading-tight">
                 Captura rápida
               </span>
-              <span className="text-xs text-on-surface-variant leading-tight">
-                {isOrganizing ? "JARVIS organizando…" : "Voz ou texto"}
+              <span className="text-[11px] text-on-surface-variant leading-tight mt-0.5">
+                {isOrganizing ? "Organizando…" : "Voz ou texto"}
               </span>
             </div>
           </div>
 
           <div
-            className="hidden sm:block h-8 w-px bg-outline-variant shrink-0"
+            className="hidden sm:block h-7 w-px bg-separator shrink-0"
             aria-hidden="true"
           />
 
@@ -374,21 +374,21 @@ export function QuickCaptureBar({
               maxLength={2000}
               placeholder="Fale ou escreva uma ideia, JARVIS organiza…"
               disabled={isBusy}
-              className="w-full bg-transparent border-0 px-0.5 py-1 text-[13px] sm:text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-0"
+              className="w-full bg-transparent border-0 px-0.5 sm:px-1 py-1 text-[13px] sm:text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-0"
             />
           </label>
         </div>
 
         {/* Bottom Row (Mobile) / Right (Desktop): Waveform + Controls */}
-        <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2 pt-2 lg:pt-0 border-t border-outline-variant/60 lg:border-t-0 shrink-0">
+        <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2 pt-2.5 lg:pt-0 border-t border-separator lg:border-t-0 shrink-0">
           {isListening ? (
-            <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-sm bg-surface-container-lowest border border-primary/40 shrink-0">
+            <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/[0.08] border border-cyan/35 shrink-0">
               <VoiceWaveform active />
-              <span className="font-mono text-xs text-primary">Ouvindo…</span>
+              <span className="text-xs font-medium text-cyan">Ouvindo…</span>
             </div>
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-2 ml-auto shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 w-full lg:w-auto lg:ml-auto">
             <Button
               type="button"
               variant="ghost"
@@ -398,10 +398,10 @@ export function QuickCaptureBar({
               aria-label="Configurar categoria e prioridade da captura"
               aria-expanded={showOptions}
               className={cn(
-                "border",
+                "rounded-full border",
                 showOptions || categoryId || priorityCustomized
-                  ? "border-primary/40 bg-primary/10 text-primary"
-                  : "border-outline-variant/60 text-on-surface-variant",
+                  ? "border-accent/45 bg-accent/18 text-primary"
+                  : "border-white/[0.12] bg-white/[0.05] text-on-surface-variant hover:bg-white/[0.10]",
               )}
             >
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -416,10 +416,10 @@ export function QuickCaptureBar({
               }
               aria-pressed={isListening}
               className={cn(
-                "inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors duration-100 ease-out shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+                "inline-flex items-center justify-center w-9 h-9 rounded-full transition-all duration-150 ease-out active:scale-95 shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed",
                 isListening
-                  ? "bg-primary-container text-on-primary-container ring-4 ring-primary/30 hover:bg-primary"
-                  : "bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary/60 hover:text-primary",
+                  ? "bg-danger text-white ring-4 ring-danger/25 hover:bg-danger/90"
+                  : "bg-white/[0.08] text-on-surface border border-white/[0.12] hover:bg-white/[0.15]",
               )}
             >
               {isListening ? (
@@ -435,6 +435,7 @@ export function QuickCaptureBar({
               size="md"
               disabled={isBusy || displayValue.trim().length === 0}
               aria-label="Capturar ideia agora"
+              className="rounded-full px-4"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -451,6 +452,7 @@ export function QuickCaptureBar({
               onClick={() => void handleOrganizeWithAi()}
               disabled={isBusy || displayValue.trim().length < 3}
               aria-busy={isOrganizing}
+              className="rounded-full px-4"
             >
               {isOrganizing ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -467,7 +469,7 @@ export function QuickCaptureBar({
               onClick={onOpenBrainDump}
               disabled={isBusy}
               aria-label="Abrir despejo de várias ideias"
-              className="border border-outline-variant/70 text-on-surface-variant hover:text-primary hover:border-primary/50"
+              className="rounded-full px-3.5 border border-white/[0.12] bg-white/[0.05] text-on-surface-variant hover:text-on-surface hover:bg-white/[0.11]"
             >
               <Layers className="h-4 w-4" aria-hidden="true" />
               <span>Despejo</span>
@@ -478,8 +480,8 @@ export function QuickCaptureBar({
 
       {/* Discreet Pre-capture Category & Priority Options */}
       {showOptions ? (
-        <div className="rounded-md bg-surface-container-low border border-outline-variant px-3.5 py-2.5 flex flex-wrap items-center gap-3">
-          <span className="font-mono text-xs text-on-surface-variant">
+        <div className="liquid-glass rounded-xl px-4 py-2.5 flex flex-wrap items-center gap-3">
+          <span className="text-xs font-medium text-on-surface-variant">
             Padrões da captura:
           </span>
 
@@ -489,7 +491,7 @@ export function QuickCaptureBar({
               aria-label="Categoria inicial da captura"
               value={categoryId}
               onChange={(event) => setCategoryId(event.target.value)}
-              className="w-44 py-1 text-xs"
+              className="w-44 py-1 text-xs rounded-lg"
             >
               <option value="">Automática / Sem categoria</option>
               {categories.map((category) => (
@@ -509,7 +511,7 @@ export function QuickCaptureBar({
                 setPriority(event.target.value as CardPriority);
                 setPriorityCustomized(true);
               }}
-              className="w-32 py-1 text-xs"
+              className="w-32 py-1 text-xs rounded-lg"
             >
               {(Object.keys(CARD_PRIORITY_META) as CardPriority[]).map((key) => (
                 <option key={key} value={key}>
@@ -526,7 +528,7 @@ export function QuickCaptureBar({
               setPriority("MEDIUM");
               setPriorityCustomized(false);
             }}
-            className="ml-auto text-xs text-outline hover:text-primary transition-colors cursor-pointer"
+            className="ml-auto text-xs font-medium text-primary hover:underline transition-colors cursor-pointer"
           >
             Restaurar padrão
           </button>

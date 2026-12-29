@@ -166,25 +166,24 @@ function GoalFormContent({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col">
-        <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-outline-variant bg-surface-container-low">
+        <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-separator bg-white/[0.02]">
           <div className="flex items-center gap-2.5">
             <Flag className="h-4 w-4 text-primary" aria-hidden="true" />
             <h2
               id="goal-modal-title"
-              className="font-headline text-lg font-semibold text-on-surface"
+              className="font-headline text-lg font-semibold tracking-[-0.015em] text-on-surface"
             >
               {isEditing ? "Editar objetivo" : "Novo objetivo"}
             </h2>
           </div>
-          <Button
+          <button
             type="button"
-            variant="secondary"
-            size="icon"
             onClick={onClose}
             aria-label="Fechar modal de objetivo"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.08] text-on-surface-variant hover:bg-white/[0.15] hover:text-on-surface transition-colors cursor-pointer shrink-0"
           >
             <X className="h-4 w-4" aria-hidden="true" />
-          </Button>
+          </button>
         </header>
 
         <div className="p-5 flex flex-col gap-4">
@@ -248,7 +247,7 @@ function GoalFormContent({
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-t border-outline-variant bg-surface-container-low">
+        <footer className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-t border-separator bg-white/[0.02]">
           <div>
             {goal ? (
               confirmingDelete ? (

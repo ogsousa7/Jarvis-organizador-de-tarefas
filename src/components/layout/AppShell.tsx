@@ -45,25 +45,25 @@ function SidebarContent({
 }) {
   return (
     <div className="flex h-full flex-col justify-between p-4">
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-7">
         {/* Brand Mark */}
         <Link
           href="/"
           onClick={onNavigate}
-          className="flex items-center gap-3 px-2 pt-1 rounded-sm group"
+          className="flex items-center gap-3 px-2 pt-1.5 rounded-[10px] group"
         >
           <JarvisAvatar size={40} />
           <div className="flex flex-col">
-            <span className="font-headline text-lg font-semibold text-on-surface leading-none tracking-tight">
+            <span className="font-headline text-[17px] font-semibold text-on-surface leading-none tracking-tight">
               JARVIS
             </span>
-            <span className="font-mono text-xs text-primary mt-1 leading-none">
+            <span className="text-xs text-on-surface-variant mt-1 leading-none">
               Organizador
             </span>
           </div>
         </Link>
 
-        {/* Primary Nav */}
+        {/* Primary Nav — macOS Sidebar List */}
         <nav aria-label="Navegação principal" className="flex flex-col gap-1">
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(pathname, item.href);
@@ -75,13 +75,19 @@ function SidebarContent({
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2 rounded-sm text-sm font-medium transition-colors duration-100 ease-out",
+                  "flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-[14px] transition-all duration-150",
                   active
-                    ? "bg-primary/15 text-primary border border-primary/40"
-                    : "text-on-surface-variant border border-transparent hover:bg-surface-container-low hover:text-on-surface",
+                    ? "bg-white/[0.11] text-on-surface font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                    : "text-on-surface-variant font-medium hover:bg-white/[0.06] hover:text-on-surface",
                 )}
               >
-                <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                <Icon
+                  className={cn(
+                    "h-[18px] w-[18px] shrink-0 transition-colors",
+                    active ? "text-primary" : "text-outline",
+                  )}
+                  aria-hidden="true"
+                />
                 <span>{item.label}</span>
               </Link>
             );
@@ -89,15 +95,15 @@ function SidebarContent({
         </nav>
       </div>
 
-      {/* User Profile & Telemetry Status */}
-      <div className="pt-4 border-t border-outline-variant flex items-center gap-3 px-1">
-        <div className="w-9 h-9 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center shrink-0">
-          <span className="font-mono text-[13px] font-medium text-primary">
+      {/* User Profile & Status */}
+      <div className="pt-4 border-t border-separator flex items-center gap-3 px-2">
+        <div className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center shrink-0">
+          <span className="text-xs font-semibold text-on-surface tracking-tight">
             EL
           </span>
         </div>
         <div className="flex flex-col min-w-0">
-          <span className="text-sm font-medium text-on-surface truncate">
+          <span className="text-sm font-medium text-on-surface truncate leading-snug">
             Elias
           </span>
           <div className="flex items-center gap-1.5">
@@ -105,8 +111,8 @@ function SidebarContent({
               className="w-2 h-2 rounded-full bg-success shrink-0"
               aria-hidden="true"
             />
-            <span className="font-mono text-xs text-on-surface-variant">
-              HUD Ativo
+            <span className="text-xs text-on-surface-variant leading-none">
+              JARVIS pronto
             </span>
           </div>
         </div>
@@ -135,16 +141,16 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [mobileMenuOpen]);
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-surface text-on-surface">
-      {/* Mobile / Tablet Top Bar */}
-      <header className="lg:hidden sticky top-0 z-30 h-14 bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant px-4 flex items-center justify-between">
+    <div className="min-h-screen flex flex-col lg:flex-row text-on-surface">
+      {/* Mobile / Tablet Liquid Glass Top Bar */}
+      <header className="lg:hidden sticky top-0 z-30 h-14 liquid-glass-sidebar border-b border-separator px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
           <JarvisAvatar size={32} />
           <div className="flex items-baseline gap-2">
-            <span className="font-headline text-base font-semibold text-on-surface leading-none">
+            <span className="font-headline text-base font-semibold text-on-surface leading-none tracking-tight">
               JARVIS
             </span>
-            <span className="font-mono text-[11px] text-primary leading-none">
+            <span className="text-xs text-on-surface-variant leading-none">
               Organizador
             </span>
           </div>
@@ -155,18 +161,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           onClick={() => setMobileMenuOpen(true)}
           aria-label="Abrir menu de navegação"
           aria-expanded={mobileMenuOpen}
-          className="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary/50 transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.08] border border-white/[0.12] text-on-surface hover:bg-white/[0.14] transition-colors cursor-pointer"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </header>
 
-      {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:flex w-60 shrink-0 sticky top-0 h-screen bg-surface-container-lowest border-r border-outline-variant flex-col">
+      {/* Desktop Persistent Liquid Glass Sidebar */}
+      <aside className="hidden lg:flex w-64 shrink-0 sticky top-0 h-screen liquid-glass-sidebar border-r border-separator flex-col">
         <SidebarContent pathname={pathname} />
       </aside>
 
-      {/* Mobile / Tablet Slide-over Drawer */}
+      {/* Mobile / Tablet Slide-over Liquid Glass Drawer */}
       {mobileMenuOpen ? (
         <div
           className="fixed inset-0 z-50 lg:hidden flex"
@@ -177,7 +183,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           }}
         >
           <div
-            className="fixed inset-0 bg-scrim/75"
+            className="fixed inset-0 bg-black/60 backdrop-blur-[4px]"
             aria-hidden="true"
             onClick={() => setMobileMenuOpen(false)}
           />
@@ -185,14 +191,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             role="dialog"
             aria-modal="true"
             aria-label="Menu de navegação"
-            className="relative z-10 w-64 max-w-[82vw] h-full bg-surface-container-lowest border-r border-outline-variant flex flex-col"
+            className="relative z-10 w-68 max-w-[82vw] h-full liquid-glass-sidebar border-r border-separator flex flex-col"
           >
             <div className="flex items-center justify-end px-4 pt-3">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Fechar menu de navegação"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface cursor-pointer"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.08] text-on-surface-variant hover:bg-white/[0.14] hover:text-on-surface transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -207,8 +213,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       ) : null}
 
-      {/* Main Workspace */}
-      <main className="flex-1 min-w-0 hud-dot-grid">{children}</main>
+      {/* Main Content Layer — Calm macOS Dark Mode */}
+      <main className="flex-1 min-w-0">{children}</main>
     </div>
   );
 }

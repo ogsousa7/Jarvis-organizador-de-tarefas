@@ -254,36 +254,36 @@ export function DashboardView({
     : null;
 
   return (
-    <div className="flex flex-col gap-6 p-4 sm:p-6 min-h-full">
+    <div className="flex flex-col gap-6 p-5 sm:p-7 min-h-full">
       {/* Horizontal Hero Banner with exclusive /images/jarvis-hero-face-hud.jpg */}
-      <header className="relative rounded-lg overflow-hidden border border-primary/40 bg-surface-container-lowest min-h-[196px] sm:min-h-[216px] flex items-center">
+      <header className="relative rounded-2xl overflow-hidden border border-white/[0.10] bg-surface-container-lowest min-h-[204px] sm:min-h-[224px] flex items-center shadow-[0_4px_20px_rgba(0,0,0,0.35)]">
         <Image
           src="/images/jarvis-hero-face-hud.jpg"
-          alt="Rosto holográfico tático do JARVIS no painel de controle"
+          alt="Rosto holográfico do JARVIS no painel de controle"
           width={1344}
           height={756}
           sizes="100vw"
           priority
-          className="absolute inset-0 h-full w-full object-cover object-[right_22%] opacity-85"
+          className="absolute inset-0 h-full w-full object-cover object-[right_22%] opacity-80"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/85 via-55% to-surface-container-lowest/15"
+          className="absolute inset-0 bg-gradient-to-r from-[#121215] via-[#121215]/88 via-54% to-[#121215]/15"
         />
 
-        <div className="relative z-10 w-full px-5 sm:px-7 py-6 flex flex-col items-start gap-4 max-w-2xl">
+        <div className="relative z-10 w-full px-6 sm:px-8 py-6 flex flex-col items-start gap-4 max-w-2xl">
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
               <span
-                className="w-2 h-2 rounded-full bg-primary-container"
+                className="w-2 h-2 rounded-full bg-cyan"
                 aria-hidden="true"
               />
-              <span className="font-mono text-xs text-primary">
-                Resumo tático • {headerDate}
+              <span className="text-xs font-medium text-cyan">
+                Resumo do dia • {headerDate}
               </span>
             </div>
 
-            <h1 className="font-headline text-2xl sm:text-[28px] font-bold leading-tight tracking-tight text-on-surface">
+            <h1 className="font-headline text-2xl sm:text-[30px] font-bold leading-tight tracking-[-0.02em] text-on-surface">
               {greeting}, Elias.{" "}
               {stats.priorityHeadlineCount > 0 ? (
                 <>
@@ -320,7 +320,7 @@ export function DashboardView({
 
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-sm bg-primary-container text-on-primary-container px-4 py-2 text-sm font-medium hover:bg-primary hover:text-on-primary transition-colors duration-100"
+            className="inline-flex items-center gap-2 rounded-full bg-accent-fill text-white border border-white/[0.12] px-4 py-2 text-sm font-semibold hover:bg-accent transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
           >
             <span>Abrir Quadro</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -334,9 +334,9 @@ export function DashboardView({
         className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-4 items-stretch"
       >
         {/* Featured KPI: Tarefas concluídas */}
-        <article className="sm:col-span-2 xl:col-span-4 h-full rounded-md bg-surface-container border border-primary/40 p-4 flex flex-col justify-between gap-3">
+        <article className="sm:col-span-2 xl:col-span-4 h-full rounded-2xl bg-surface-container border border-white/[0.10] p-5 flex flex-col justify-between gap-3">
           <header className="flex items-center justify-between gap-2">
-            <h2 className="text-xs font-medium text-primary">
+            <h2 className="text-xs font-medium text-on-surface-variant">
               Tarefas concluídas
             </h2>
             <CheckCircle2
@@ -346,10 +346,10 @@ export function DashboardView({
           </header>
           <div className="flex items-end justify-between gap-3">
             <div className="flex items-baseline gap-2.5">
-              <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
+              <p className="font-headline text-[30px] font-bold leading-none text-on-surface tabular-nums tracking-tight">
                 {stats.doneTasks}
               </p>
-              <span className="font-mono text-xs text-success tabular-nums">
+              <span className="text-xs font-medium text-success tabular-nums">
                 {stats.taskCompletionRate}% de {stats.totalTasks}
               </span>
             </div>
@@ -376,28 +376,28 @@ export function DashboardView({
         </article>
 
         {/* Ideias capturadas na semana */}
-        <article className="xl:col-span-2 h-full rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-3">
+        <article className="xl:col-span-2 h-full rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-3">
           <header className="flex items-center justify-between gap-2">
             <h2 className="text-xs font-medium text-on-surface-variant">
               Ideias na semana
             </h2>
             <Lightbulb
-              className="h-[18px] w-[18px] text-primary shrink-0"
+              className="h-[18px] w-[18px] text-cyan shrink-0"
               aria-hidden="true"
             />
           </header>
           <div className="flex items-baseline justify-between gap-2">
-            <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
+            <p className="font-headline text-[30px] font-bold leading-none text-on-surface tabular-nums tracking-tight">
               {stats.capturedThisWeek}
             </p>
-            <span className="font-mono text-xs text-on-surface-variant tabular-nums">
+            <span className="text-xs text-on-surface-variant tabular-nums">
               {stats.totalCards} total
             </span>
           </div>
         </article>
 
         {/* Objetivos em andamento */}
-        <article className="xl:col-span-3 h-full rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-3">
+        <article className="xl:col-span-3 h-full rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-3">
           <header className="flex items-center justify-between gap-2">
             <h2 className="text-xs font-medium text-on-surface-variant">
               Objetivos em andamento
@@ -408,37 +408,37 @@ export function DashboardView({
             />
           </header>
           <div className="flex items-baseline justify-between gap-2">
-            <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
+            <p className="font-headline text-[30px] font-bold leading-none text-on-surface tabular-nums tracking-tight">
               {stats.activeGoalsCount}
             </p>
-            <span className="font-mono text-xs text-warning tabular-nums">
+            <span className="text-xs font-medium text-warning tabular-nums">
               {stats.avgGoalProgress}% média
             </span>
           </div>
         </article>
 
-        {/* Telemetria real de foco */}
-        <article className="xl:col-span-3 h-full rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-3">
+        {/* Foco na semana */}
+        <article className="xl:col-span-3 h-full rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-3">
           <header className="flex items-center justify-between gap-2">
             <h2 className="text-xs font-medium text-on-surface-variant">
               Foco na semana
             </h2>
             <Timer
-              className="h-[18px] w-[18px] text-primary-container shrink-0"
+              className="h-[18px] w-[18px] text-primary shrink-0"
               aria-hidden="true"
             />
           </header>
           <div className="flex items-end justify-between gap-2">
             <div className="flex flex-col gap-0.5">
               <div className="flex items-baseline gap-1.5">
-                <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
+                <p className="font-headline text-[30px] font-bold leading-none text-on-surface tabular-nums tracking-tight">
                   {focusStats.focusSessionsThisWeek}
                 </p>
-                <span className="font-mono text-xs text-primary tabular-nums">
+                <span className="text-xs font-medium text-primary tabular-nums">
                   {focusStats.focusSessionsThisWeek === 1 ? "bloco" : "blocos"}
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-on-surface-variant tabular-nums">
+              <span className="text-xs text-on-surface-variant tabular-nums">
                 {focusStats.totalFocusMinutes} min totais
                 {focusStats.currentStreakDays > 0
                   ? ` • ${focusStats.currentStreakDays}d seq.`
@@ -447,7 +447,7 @@ export function DashboardView({
             </div>
             <Link
               href="/foco"
-              className="inline-flex items-center gap-1 rounded-sm bg-surface-container-high border border-outline-variant px-2.5 py-1 text-xs font-medium text-primary hover:border-primary/50 transition-colors shrink-0"
+              className="inline-flex items-center gap-1 rounded-full bg-white/[0.08] border border-white/[0.10] px-3 py-1 text-xs font-medium text-primary hover:bg-white/[0.14] transition-colors shrink-0"
             >
               <span>Focar</span>
               <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -462,13 +462,13 @@ export function DashboardView({
         className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch"
       >
         {/* Interactive Bar Chart: Cartões por status */}
-        <article className="lg:col-span-7 h-full rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-5">
+        <article className="lg:col-span-7 h-full rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-title text-[15px] font-semibold text-on-surface">
                 Cartões por status
               </h2>
-              <p className="text-xs text-on-surface-variant">
+              <p className="text-xs text-on-surface-variant mt-0.5">
                 Fluxo atual do Kanban • {stats.capturedThisWeek}{" "}
                 {stats.capturedThisWeek === 1
                   ? "ideia criada"
@@ -477,12 +477,12 @@ export function DashboardView({
               </p>
             </div>
 
-            <div className="rounded-sm bg-surface-container-lowest border border-primary/35 px-3 py-1 flex items-center gap-2">
+            <div className="rounded-full bg-white/[0.06] border border-white/[0.10] px-3 py-1 flex items-center gap-2">
               <span
-                className="w-1.5 h-1.5 rounded-full bg-primary-container"
+                className="w-2 h-2 rounded-full bg-accent"
                 aria-hidden="true"
               />
-              <span className="font-mono text-xs text-primary tabular-nums">
+              <span className="text-xs font-medium text-on-surface tabular-nums">
                 {activeStatusMeta
                   ? `${activeStatusMeta.label}: ${stats.statusCounts[activeStatusMeta.status]} ${
                       stats.statusCounts[activeStatusMeta.status] === 1
@@ -511,12 +511,12 @@ export function DashboardView({
                 const isHighlighted = hoveredStatus === column.status;
                 const barFillClass =
                   column.status === "DONE"
-                    ? "bg-success/80 border-success"
+                    ? "bg-success/85 border-success/50"
                     : column.status === "IN_PROGRESS"
-                      ? "bg-primary-container border-primary"
+                      ? "bg-accent border-primary/50"
                       : column.status === "VALIDATING"
-                        ? "bg-warning/75 border-warning"
-                        : "bg-primary/35 border-primary/50";
+                        ? "bg-warning/85 border-warning/50"
+                        : "bg-white/25 border-white/20";
 
                 return (
                   <button
@@ -527,13 +527,13 @@ export function DashboardView({
                     onFocus={() => setHoveredStatus(column.status)}
                     onBlur={() => setHoveredStatus(null)}
                     aria-label={`${column.label}: ${count} cartões`}
-                    className="flex flex-col items-center justify-end gap-2 h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                    className="flex flex-col items-center justify-end gap-2 h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl"
                   >
                     <span
                       className={cn(
-                        "font-mono text-xs px-1.5 py-0.5 rounded-sm tabular-nums transition-colors",
+                        "text-xs font-medium px-2 py-0.5 rounded-full tabular-nums transition-colors",
                         isHighlighted
-                          ? "text-primary bg-primary/15 border border-primary/40"
+                          ? "text-primary bg-accent/18 border border-accent/35"
                           : "text-on-surface-variant",
                       )}
                     >
@@ -543,7 +543,7 @@ export function DashboardView({
                     <div className="w-full flex-1 flex items-end justify-center">
                       <div
                         className={cn(
-                          "w-full max-w-14 h-full origin-bottom rounded-t-sm border transition-transform duration-150",
+                          "w-full max-w-14 h-full origin-bottom rounded-t-lg border transition-transform duration-150",
                           barFillClass,
                           isHighlighted ? "opacity-100" : "opacity-85",
                         )}
@@ -555,8 +555,10 @@ export function DashboardView({
 
                     <span
                       className={cn(
-                        "font-mono text-[11px] sm:text-xs truncate max-w-full transition-colors",
-                        isHighlighted ? "text-primary" : "text-outline",
+                        "text-xs font-medium truncate max-w-full transition-colors",
+                        isHighlighted
+                          ? "text-on-surface"
+                          : "text-on-surface-variant",
                       )}
                     >
                       {column.label}
@@ -569,12 +571,12 @@ export function DashboardView({
         </article>
 
         {/* Interactive Donut Chart: Distribuição por categoria */}
-        <article className="lg:col-span-5 h-full rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-4">
+        <article className="lg:col-span-5 h-full rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-title text-[15px] font-semibold text-on-surface">
               Cartões por categoria
             </h2>
-            <span className="font-mono text-xs text-on-surface-variant tabular-nums">
+            <span className="text-xs text-on-surface-variant tabular-nums">
               {stats.totalCards} total
             </span>
           </div>
@@ -600,7 +602,7 @@ export function DashboardView({
                   cx="54"
                   cy="54"
                   r="40"
-                  stroke="var(--jarvis-surface-container-high)"
+                  stroke="rgba(255, 255, 255, 0.08)"
                   strokeWidth="12"
                 />
                 {donutSegments.map((segment) => {
@@ -630,9 +632,10 @@ export function DashboardView({
                   y="52"
                   textAnchor="middle"
                   fill="var(--jarvis-on-surface)"
-                  fontFamily="var(--font-space-grotesk), sans-serif"
+                  fontFamily="var(--font-headline)"
                   fontSize="18"
                   fontWeight="700"
+                  className="tabular-nums"
                 >
                   {hoveredSlice ? hoveredSlice.count : stats.totalCards}
                 </text>
@@ -640,15 +643,15 @@ export function DashboardView({
                   x="54"
                   y="66"
                   textAnchor="middle"
-                  fill="var(--jarvis-outline)"
-                  fontFamily="var(--font-geist-mono), monospace"
+                  fill="var(--jarvis-on-surface-variant)"
+                  fontFamily="var(--font-sans)"
                   fontSize="10"
                 >
                   {hoveredSlice ? `${hoveredSlice.percentage}%` : "cartões"}
                 </text>
               </svg>
 
-              <div className="flex-1 w-full flex flex-col gap-2">
+              <div className="flex-1 w-full flex flex-col gap-1.5">
                 {stats.categorySlices.map((slice) => {
                   const isActive = hoveredCategoryId === slice.id;
                   return (
@@ -660,10 +663,10 @@ export function DashboardView({
                       onFocus={() => setHoveredCategoryId(slice.id)}
                       onBlur={() => setHoveredCategoryId(null)}
                       className={cn(
-                        "flex items-center justify-between gap-2 px-2 py-1 rounded-sm text-left transition-colors cursor-pointer",
+                        "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer",
                         isActive
-                          ? "bg-surface-container-high"
-                          : "hover:bg-surface-container",
+                          ? "bg-white/[0.09]"
+                          : "hover:bg-white/[0.05]",
                       )}
                     >
                       <div className="flex items-center gap-2 min-w-0">
@@ -676,7 +679,7 @@ export function DashboardView({
                           {slice.name}
                         </span>
                       </div>
-                      <span className="font-mono text-xs text-on-surface-variant tabular-nums shrink-0">
+                      <span className="text-xs text-on-surface-variant tabular-nums shrink-0">
                         {slice.count} ({slice.percentage}%)
                       </span>
                     </button>
@@ -691,7 +694,7 @@ export function DashboardView({
       {/* Stale Ideas Section (> 7 days) */}
       <section
         aria-label="Ideias paradas há mais de 7 dias"
-        className="rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4"
+        className="rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -706,10 +709,10 @@ export function DashboardView({
 
           <span
             className={cn(
-              "font-mono text-xs px-2.5 py-0.5 rounded-sm border tabular-nums",
+              "text-xs font-medium px-2.5 py-0.5 rounded-full border tabular-nums",
               stats.staleCards.length > 0
-                ? "text-warning bg-warning/10 border-warning/30"
-                : "text-success bg-success/10 border-success/30",
+                ? "text-warning bg-warning/12 border-warning/25"
+                : "text-success bg-success/12 border-success/25",
             )}
           >
             {stats.staleCards.length}{" "}
@@ -718,7 +721,7 @@ export function DashboardView({
         </div>
 
         {stats.staleCards.length === 0 ? (
-          <div className="rounded-sm bg-surface-container-lowest border border-outline-variant px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <CheckCircle2
                 className="h-5 w-5 text-success shrink-0"
@@ -736,7 +739,7 @@ export function DashboardView({
             </div>
             <Link
               href="/"
-              className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline shrink-0"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline shrink-0"
             >
               <span>Ir para o Quadro</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -747,12 +750,12 @@ export function DashboardView({
             {stats.staleCards.map(({ card, daysStalled }) => (
               <div
                 key={card.id}
-                className="rounded-sm bg-surface-container-lowest border border-outline-variant px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                   {card.category ? (
                     <span
-                      className="px-2 py-0.5 rounded-sm text-xs font-medium shrink-0"
+                      className="px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0"
                       style={{
                         color: card.category.color,
                         backgroundColor: hexToRgba(card.category.color, 0.14),
@@ -769,7 +772,7 @@ export function DashboardView({
                 <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
                   <span
                     className={cn(
-                      "font-mono text-xs tabular-nums",
+                      "text-xs font-medium tabular-nums",
                       daysStalled >= 14 ? "text-danger" : "text-warning",
                     )}
                   >
@@ -777,7 +780,7 @@ export function DashboardView({
                   </span>
                   <Link
                     href={`/?cardId=${encodeURIComponent(card.id)}`}
-                    className="inline-flex items-center gap-1 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-3 py-1 text-xs font-medium hover:border-primary/50 hover:text-primary transition-colors duration-100"
+                    className="inline-flex items-center gap-1 rounded-full bg-white/[0.08] text-on-surface border border-white/[0.10] px-3 py-1 text-xs font-medium hover:bg-white/[0.14] hover:text-primary transition-colors duration-150"
                   >
                     <span>Revisar</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -792,10 +795,10 @@ export function DashboardView({
       {/* Quick Data Export Footer Bar */}
       <footer
         aria-label="Exportação de dados"
-        className="rounded-md bg-surface-container-low border border-outline-variant px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="rounded-2xl bg-surface-container-low border border-outline-variant px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-start sm:items-center gap-3">
-          <div className="w-9 h-9 rounded-sm bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-accent/15 flex items-center justify-center shrink-0">
             <Download className="h-4 w-4 text-primary" aria-hidden="true" />
           </div>
           <div className="flex flex-col gap-0.5">
@@ -813,7 +816,7 @@ export function DashboardView({
           <a
             href="/api/export?format=json"
             download
-            className="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-3.5 py-2 text-xs font-medium hover:border-primary/50 hover:text-primary transition-colors duration-100"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] text-on-surface border border-white/[0.10] px-4 py-2 text-xs font-medium hover:bg-white/[0.14] transition-colors duration-150"
           >
             <FileJson className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             <span>Exportar JSON</span>
@@ -821,7 +824,7 @@ export function DashboardView({
           <a
             href="/api/export?format=csv"
             download
-            className="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-3.5 py-2 text-xs font-medium hover:border-success/50 hover:text-success transition-colors duration-100"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] text-on-surface border border-white/[0.10] px-4 py-2 text-xs font-medium hover:bg-white/[0.14] transition-colors duration-150"
           >
             <FileSpreadsheet
               className="h-3.5 w-3.5 text-success"

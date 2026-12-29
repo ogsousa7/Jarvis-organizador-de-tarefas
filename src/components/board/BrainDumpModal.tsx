@@ -115,13 +115,13 @@ function BrainDumpForm({
   return (
     <div className="flex flex-col min-h-0 flex-1">
       {/* Header */}
-      <header className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-outline-variant bg-surface-container-low shrink-0">
+      <header className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-separator bg-white/[0.02] shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <JarvisAvatar size={36} active={isProcessing} />
           <div className="flex flex-col min-w-0">
             <h2
               id="brain-dump-modal-title"
-              className="font-headline text-lg sm:text-[20px] font-semibold leading-6 text-on-surface"
+              className="font-headline text-lg sm:text-[20px] font-semibold leading-6 tracking-[-0.015em] text-on-surface"
             >
               Despejo de ideias
             </h2>
@@ -132,23 +132,21 @@ function BrainDumpForm({
           </div>
         </div>
 
-        <Button
+        <button
           type="button"
-          variant="secondary"
-          size="icon"
           onClick={onClose}
           disabled={isProcessing}
           aria-label="Fechar modal de despejo de ideias"
-          className="shrink-0"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.08] text-on-surface-variant hover:bg-white/[0.15] hover:text-on-surface transition-colors cursor-pointer disabled:opacity-45 shrink-0"
         >
           <X className="h-4 w-4" aria-hidden="true" />
-        </Button>
+        </button>
       </header>
 
       {/* Body */}
       {result ? (
         <div className="flex flex-col gap-4 p-5 sm:p-6 overflow-y-auto flex-1">
-          <div className="rounded-md bg-surface-container-low border border-primary/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-2xl bg-surface-container-low border border-outline-variant p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
               <CheckCircle2
                 className="h-5 w-5 text-success shrink-0 mt-0.5"
@@ -163,21 +161,21 @@ function BrainDumpForm({
                 </p>
                 <p className="text-xs text-on-surface-variant">
                   {result.source === "GEMINI"
-                    ? "Estruturado via Gemini API com tags, passos e avaliação tática."
-                    : "Estruturado pelo Modo Tático Local. Adicione GEMINI_API_KEY no .env.local para usar a Gemini API."}
+                    ? "Estruturado via Gemini API com tags, passos e avaliação."
+                    : "Estruturado no modo local. Adicione GEMINI_API_KEY no .env.local para usar a Gemini API."}
                 </p>
               </div>
             </div>
 
             <span
               className={cn(
-                "font-mono text-[11px] px-2 py-0.5 rounded-sm border shrink-0 self-start sm:self-center",
+                "text-[11px] font-medium px-2.5 py-0.5 rounded-full border shrink-0 self-start sm:self-center",
                 result.source === "GEMINI"
-                  ? "text-primary bg-primary/10 border-primary/30"
-                  : "text-warning bg-warning/10 border-warning/30",
+                  ? "text-cyan bg-cyan/12 border-cyan/25"
+                  : "text-warning bg-warning/12 border-warning/25",
               )}
             >
-              {result.source === "GEMINI" ? "Gemini API" : "Modo Local"}
+              {result.source === "GEMINI" ? "Gemini API" : "Modo local"}
             </span>
           </div>
 
@@ -195,15 +193,15 @@ function BrainDumpForm({
                       onClose();
                       onSelectCard(card.id);
                     }}
-                    className="w-full text-left rounded-md bg-surface-container-lowest border border-outline-variant hover:border-primary/50 p-3.5 transition-colors duration-100 ease-out flex items-start justify-between gap-3 cursor-pointer group"
+                    className="w-full text-left rounded-xl bg-surface-container-low border border-outline-variant hover:border-white/[0.16] hover:bg-surface-container p-3.5 transition-all duration-150 ease-out flex items-start justify-between gap-3 cursor-pointer group"
                   >
                     <div className="flex flex-col gap-1.5 min-w-0">
-                      <span className="text-sm font-medium text-on-surface group-hover:text-primary transition-colors break-words">
+                      <span className="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors break-words">
                         {card.title}
                       </span>
                       <div className="flex flex-wrap items-center gap-2 text-xs">
                         {card.category ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] text-on-surface-variant border border-outline-variant">
                             <span
                               className="w-2 h-2 rounded-full shrink-0"
                               style={{ backgroundColor: card.category.color }}
@@ -215,14 +213,14 @@ function BrainDumpForm({
 
                         <span
                           className={cn(
-                            "px-2 py-0.5 rounded-sm border font-mono text-[11px]",
+                            "px-2.5 py-0.5 rounded-full text-[11px] font-medium",
                             priorityMeta.badgeClassName,
                           )}
                         >
                           {priorityMeta.label}
                         </span>
 
-                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-outline tabular-nums">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-outline tabular-nums">
                           <ListChecks
                             className="h-3.5 w-3.5"
                             aria-hidden="true"
@@ -253,7 +251,7 @@ function BrainDumpForm({
               <span className="text-xs font-medium text-on-surface-variant">
                 Suas ideias brutas (uma por linha, em tópicos ou texto corrido)
               </span>
-              <span className="font-mono text-xs text-outline tabular-nums">
+              <span className="text-xs text-outline tabular-nums">
                 {rawText.length}/6000
               </span>
             </div>
@@ -272,24 +270,24 @@ function BrainDumpForm({
             />
           </label>
 
-          <div className="rounded-sm bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 flex items-start gap-2.5">
+          <div className="rounded-xl bg-white/[0.04] border border-outline-variant px-3.5 py-3 flex items-start gap-2.5">
             <Layers
               className="h-4 w-4 text-primary shrink-0 mt-0.5"
               aria-hidden="true"
             />
             <p className="text-xs text-on-surface-variant leading-relaxed">
               Dica: separe ideias com quebras de linha, hífens ou conectores
-              como <span className="font-mono text-on-surface">também</span> e{" "}
-              <span className="font-mono text-on-surface">outra ideia</span>.
+              como <span className="font-medium text-on-surface">também</span> e{" "}
+              <span className="font-medium text-on-surface">outra ideia</span>.
               Cada cartão já nasce com categoria, tags, checklist de 3 passos e
-              avaliação tática.
+              avaliação inicial.
             </p>
           </div>
         </form>
       )}
 
       {/* Footer */}
-      <footer className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-outline-variant bg-surface-container-low shrink-0">
+      <footer className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-separator bg-white/[0.02] shrink-0">
         {result ? (
           <>
             <Button

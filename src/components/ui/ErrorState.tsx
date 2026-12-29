@@ -19,12 +19,12 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "rounded-md bg-surface-container-low border border-danger/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
+        "rounded-2xl bg-surface-container-low border border-danger/35 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
         className,
       )}
     >
       <div className="flex items-start gap-3">
-        <div className="w-9 h-9 rounded-sm bg-danger/10 border border-danger/30 flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-danger/12 border border-danger/25 flex items-center justify-center shrink-0">
           <AlertTriangle className="h-4 w-4 text-danger" aria-hidden="true" />
         </div>
         <div className="flex flex-col gap-0.5">

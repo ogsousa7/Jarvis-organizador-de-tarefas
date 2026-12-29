@@ -36,25 +36,25 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 
 const variantStyle: Record<
   ToastVariant,
-  { container: string; iconClass: string; Icon: typeof Info }
+  { accentBorder: string; iconClass: string; Icon: typeof Info }
 > = {
   success: {
-    container: "border-success/40 bg-surface-container",
+    accentBorder: "border-success/35",
     iconClass: "text-success",
     Icon: CheckCircle2,
   },
   error: {
-    container: "border-danger/50 bg-surface-container",
+    accentBorder: "border-danger/40",
     iconClass: "text-danger",
     Icon: XCircle,
   },
   warning: {
-    container: "border-warning/40 bg-surface-container",
+    accentBorder: "border-warning/35",
     iconClass: "text-warning",
     Icon: AlertTriangle,
   },
   info: {
-    container: "border-primary/40 bg-surface-container",
+    accentBorder: "border-accent/35",
     iconClass: "text-primary",
     Icon: Info,
   },
@@ -87,11 +87,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"
+        className="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"
       >
         <AnimatePresence>
           {items.map((item) => {
-            const { container, iconClass, Icon } = variantStyle[item.variant];
+            const { accentBorder, iconClass, Icon } = variantStyle[item.variant];
             return (
               <motion.div
                 key={item.id}
@@ -99,18 +99,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 initial={
                   prefersReducedMotion
                     ? { opacity: 1 }
-                    : { opacity: 0, y: 12, scale: 0.98 }
+                    : { opacity: 0, y: 14, scale: 0.96 }
                 }
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={
                   prefersReducedMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, y: 8, scale: 0.98 }
+                    : { opacity: 0, y: 10, scale: 0.96 }
                 }
-                transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+                transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
                 className={cn(
-                  "pointer-events-auto rounded-md border px-3.5 py-3 flex items-start gap-3",
-                  container,
+                  "pointer-events-auto liquid-glass-toast rounded-2xl px-4 py-3.5 flex items-start gap-3",
+                  accentBorder,
                 )}
               >
                 <Icon
@@ -118,7 +118,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   aria-hidden="true"
                 />
                 <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                  <p className="text-sm font-medium text-on-surface leading-snug">
+                  <p className="text-sm font-semibold text-on-surface leading-snug">
                     {item.title}
                   </p>
                   {item.description ? (
@@ -131,7 +131,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => dismiss(item.id)}
                   aria-label="Fechar notificação"
-                  className="text-outline hover:text-on-surface transition-colors p-0.5 rounded-sm cursor-pointer"
+                  className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/[0.06] text-outline hover:bg-white/[0.14] hover:text-on-surface transition-colors cursor-pointer shrink-0"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>

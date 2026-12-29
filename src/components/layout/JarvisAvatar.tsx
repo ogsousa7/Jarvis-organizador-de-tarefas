@@ -35,20 +35,20 @@ export function JarvisAvatar({
       {active ? (
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-1 rounded-full border border-primary/70"
+          className="pointer-events-none absolute -inset-1 rounded-full border border-cyan/70"
           animate={
             prefersReducedMotion
               ? { opacity: 0.85 }
               : {
-                  scale: [1, 1.16, 1],
-                  opacity: [0.85, 0.2, 0.85],
+                  scale: [1, 1.14, 1],
+                  opacity: [0.8, 0.18, 0.8],
                 }
           }
           transition={
             prefersReducedMotion
               ? { duration: 0 }
               : {
-                  duration: 1.4,
+                  duration: 1.5,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }
@@ -58,10 +58,10 @@ export function JarvisAvatar({
 
       <div
         className={cn(
-          "relative w-full h-full rounded-full overflow-hidden bg-surface-container-lowest border transition-colors duration-100",
+          "relative w-full h-full rounded-full overflow-hidden bg-surface-container-lowest border transition-all duration-150 shadow-sm",
           active
-            ? "border-primary ring-2 ring-primary/35"
-            : "border-primary/40",
+            ? "border-cyan/80 ring-2 ring-cyan/25"
+            : "border-white/15 ring-1 ring-white/[0.06]",
         )}
       >
         <Image

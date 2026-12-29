@@ -34,9 +34,9 @@ export function KanbanColumn({
       ref={setNodeRef}
       aria-label={`Coluna ${column.label}`}
       className={cn(
-        "rounded-md bg-surface-container-lowest border p-3 flex flex-col gap-3 min-h-[260px] transition-colors duration-100",
+        "rounded-2xl bg-surface-container-lowest/90 border p-3.5 flex flex-col gap-3 min-h-[260px] transition-colors duration-150",
         isOver
-          ? "border-primary/70 bg-surface-container-low/50"
+          ? "border-accent/60 bg-accent/[0.06]"
           : "border-outline-variant",
       )}
     >
@@ -47,14 +47,14 @@ export function KanbanColumn({
             className={cn("w-2 h-2 rounded-full shrink-0", column.dotClassName)}
             aria-hidden="true"
           />
-          <h2 className="font-title text-[15px] font-semibold text-on-surface">
+          <h2 className="font-title text-[15px] font-semibold text-on-surface tracking-tight">
             {column.label}
           </h2>
         </div>
 
         <span
           className={cn(
-            "font-mono text-xs border px-2 py-0.5 rounded-sm tabular-nums",
+            "text-xs font-medium border px-2 py-0.5 rounded-full tabular-nums",
             column.counterClassName,
           )}
         >
@@ -69,10 +69,8 @@ export function KanbanColumn({
       >
         <div className="flex flex-col gap-2.5 flex-1">
           {cards.length === 0 ? (
-            <div className="flex-1 min-h-[120px] rounded-sm border border-dashed border-outline-variant/60 flex items-center justify-center p-4 text-center">
-              <p className="font-mono text-xs text-outline">
-                Arraste um cartão para cá
-              </p>
+            <div className="flex-1 min-h-[120px] rounded-xl border border-dashed border-white/[0.10] flex items-center justify-center p-4 text-center">
+              <p className="text-xs text-outline">Arraste um cartão para cá</p>
             </div>
           ) : (
             cards.map((card) => (

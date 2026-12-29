@@ -80,15 +80,15 @@ const MODE_BADGE_META: Record<
 > = {
   FOCUS: {
     label: "Foco",
-    className: "text-primary bg-primary/10 border border-primary/30",
+    className: "text-primary bg-accent/15 border border-accent/25",
   },
   SHORT_BREAK: {
     label: "Pausa curta",
-    className: "text-success bg-success/10 border border-success/30",
+    className: "text-success bg-success/15 border border-success/25",
   },
   LONG_BREAK: {
     label: "Pausa longa",
-    className: "text-warning bg-warning/10 border border-warning/30",
+    className: "text-warning bg-warning/15 border border-warning/25",
   },
 };
 
@@ -680,42 +680,42 @@ export function FocusWorkspace({
     !isSavingSession;
 
   return (
-    <div className="flex flex-col gap-6 p-4 sm:p-6 min-h-full">
+    <div className="flex flex-col gap-6 p-5 sm:p-7 min-h-full">
       {/* Header */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2.5">
-            <h1 className="font-headline text-[26px] sm:text-[28px] font-bold leading-9 tracking-tight text-on-surface">
+          <div className="flex items-center gap-3">
+            <h1 className="font-headline text-[26px] sm:text-[30px] font-bold leading-tight tracking-[-0.02em] text-on-surface">
               Foco
             </h1>
-            <span className="font-mono text-xs text-primary bg-primary/10 border border-primary/30 px-2.5 py-0.5 rounded-sm tabular-nums">
-              Pomodoro {plannedMinutes} min
+            <span className="text-xs font-medium text-primary bg-accent/15 border border-accent/25 px-3 py-1 rounded-full tabular-nums">
+              Pomodoro • {plannedMinutes} min
             </span>
           </div>
           <p className="text-sm text-on-surface-variant">
-            Execute blocos profundos de 30 minutos conectados às suas tarefas
-            reais do Quadro.
+            Execute blocos profundos de foco conectados às suas tarefas reais do
+            Quadro.
           </p>
         </div>
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-4 py-2 text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors duration-100"
+          className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] text-on-surface border border-white/[0.10] px-4 py-2 text-sm font-medium hover:bg-white/[0.14] transition-colors duration-150"
         >
           <span>Abrir Quadro</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </header>
 
-      {/* Telemetry Summary Strip */}
+      {/* Summary Strip */}
       <section
-        aria-label="Telemetria de foco"
+        aria-label="Resumo de foco"
         data-reference-time={now.toISOString()}
         className="grid grid-cols-1 sm:grid-cols-3 gap-4"
       >
-        <article className="rounded-md bg-surface-container border border-primary/35 p-4 flex flex-col justify-between gap-2.5">
+        <article className="rounded-2xl bg-surface-container border border-white/[0.10] p-5 flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-primary">
+            <span className="text-xs font-medium text-on-surface-variant">
               Blocos concluídos na semana
             </span>
             <Timer
@@ -724,17 +724,17 @@ export function FocusWorkspace({
             />
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
+            <p className="font-headline text-[30px] font-bold leading-none text-on-surface tabular-nums tracking-tight">
               {focusStats.focusSessionsThisWeek}
             </p>
-            <span className="font-mono text-xs text-primary tabular-nums">
+            <span className="text-xs font-medium text-primary tabular-nums">
               {formatDurationHuman(focusStats.focusMinutesThisWeek)} nos últimos
               7 dias
             </span>
           </div>
         </article>
 
-        <article className="rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-2.5">
+        <article className="rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-on-surface-variant">
               Tempo total focado
@@ -745,17 +745,17 @@ export function FocusWorkspace({
             />
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
+            <p className="font-headline text-[30px] font-bold leading-none text-on-surface tabular-nums tracking-tight">
               {formatDurationHuman(focusStats.totalFocusMinutes)}
             </p>
-            <span className="font-mono text-xs text-on-surface-variant tabular-nums">
+            <span className="text-xs text-on-surface-variant tabular-nums">
               {focusStats.completedFocusSessions}{" "}
               {focusStats.completedFocusSessions === 1 ? "bloco" : "blocos"}
             </span>
           </div>
         </article>
 
-        <article className="rounded-md bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-2.5">
+        <article className="rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-on-surface-variant">
               Sequência de dias
@@ -771,12 +771,12 @@ export function FocusWorkspace({
             />
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <p className="font-headline text-[28px] font-bold leading-none text-on-surface tabular-nums">
+            <p className="font-headline text-[30px] font-bold leading-none text-on-surface tabular-nums tracking-tight">
               {focusStats.currentStreakDays}
             </p>
             <span
               className={cn(
-                "font-mono text-xs tabular-nums",
+                "text-xs font-medium tabular-nums",
                 focusStats.currentStreakDays > 0
                   ? "text-warning"
                   : "text-outline",
@@ -790,19 +790,19 @@ export function FocusWorkspace({
         </article>
       </section>
 
-      {/* Main Split: Pomodoro HUD (7 cols) + Active Card & Checklist (5 cols) */}
+      {/* Main Split: Pomodoro (7 cols) + Active Card & Checklist (5 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Pomodoro HUD */}
+        {/* Pomodoro Card */}
         <section
           aria-label="Cronômetro Pomodoro"
-          className="lg:col-span-7 rounded-lg bg-surface-container border border-primary/35 p-5 sm:p-6 flex flex-col items-center gap-6"
+          className="lg:col-span-7 rounded-2xl bg-surface-container border border-white/[0.10] p-6 flex flex-col items-center gap-6"
         >
-          {/* Mode Tabs + Sound Toggle */}
+          {/* macOS Segmented Control + Sound Toggle */}
           <div className="w-full flex flex-wrap items-center justify-between gap-3">
             <div
               role="tablist"
               aria-label="Modo do cronômetro"
-              className="inline-flex flex-wrap items-center gap-1 rounded-sm bg-surface-container-lowest border border-outline-variant p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-white/[0.07] p-1 border border-outline-variant"
             >
               {MODE_OPTIONS.map((option) => {
                 const isSelected = mode === option.mode;
@@ -814,14 +814,14 @@ export function FocusWorkspace({
                     aria-selected={isSelected}
                     onClick={() => handleSelectMode(option.mode)}
                     className={cn(
-                      "px-3 py-1.5 rounded-sm text-xs font-medium transition-colors duration-100 cursor-pointer",
+                      "px-3 py-1.5 rounded-[9px] text-xs font-medium transition-all duration-150 cursor-pointer",
                       isSelected
-                        ? "bg-primary-container text-on-primary-container"
-                        : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container",
+                        ? "bg-white/[0.18] text-on-surface shadow-sm"
+                        : "text-on-surface-variant hover:text-on-surface",
                     )}
                   >
                     <span>{option.label}</span>
-                    <span className="font-mono text-[11px] opacity-80 ml-1.5">
+                    <span className="text-[11px] opacity-75 ml-1.5 tabular-nums">
                       {option.shortLabel}
                     </span>
                   </button>
@@ -831,7 +831,7 @@ export function FocusWorkspace({
 
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="sm"
               aria-pressed={soundEnabled}
               aria-label={
@@ -840,6 +840,7 @@ export function FocusWorkspace({
                   : "Ativar alerta sonoro ao finalizar"
               }
               onClick={() => setSoundEnabled((prev) => !prev)}
+              className="rounded-full"
             >
               {soundEnabled ? (
                 <Volume2
@@ -872,7 +873,7 @@ export function FocusWorkspace({
                 variant="secondary"
                 size="lg"
                 onClick={handlePause}
-                className="min-w-[136px]"
+                className="min-w-[136px] rounded-full"
               >
                 <Pause className="h-4 w-4" aria-hidden="true" />
                 <span>Pausar</span>
@@ -884,7 +885,7 @@ export function FocusWorkspace({
                 size="lg"
                 onClick={handleStartOrResume}
                 disabled={isSavingSession}
-                className="min-w-[136px]"
+                className="min-w-[136px] rounded-full"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 <span>{timerState === "paused" ? "Retomar" : "Iniciar"}</span>
@@ -893,10 +894,11 @@ export function FocusWorkspace({
 
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="lg"
               onClick={() => void handleCompleteNow()}
               disabled={!canCompleteManually}
+              className="rounded-full"
             >
               {isSavingSession ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -918,6 +920,7 @@ export function FocusWorkspace({
               onClick={handleReset}
               disabled={timerState === "idle" && remainingMs === totalMs}
               aria-label="Reiniciar cronômetro"
+              className="rounded-full"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Reiniciar</span>
@@ -925,7 +928,7 @@ export function FocusWorkspace({
           </div>
 
           {/* Quick Duration Presets + Optional Session Note */}
-          <div className="w-full pt-4 border-t border-outline-variant flex flex-col gap-3">
+          <div className="w-full pt-4 border-t border-separator flex flex-col gap-3">
             {mode === "FOCUS" ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-on-surface-variant">
@@ -941,10 +944,10 @@ export function FocusWorkspace({
                         disabled={timerState === "running"}
                         onClick={() => handleSelectDuration(mins)}
                         className={cn(
-                          "font-mono text-xs px-2.5 py-1 rounded-sm border transition-colors tabular-nums cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+                          "text-xs font-medium px-3 py-1 rounded-full border transition-all tabular-nums cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed",
                           active
-                            ? "text-primary bg-primary/15 border-primary/40"
-                            : "text-on-surface-variant bg-surface-container-lowest border-outline-variant hover:border-primary/40 hover:text-on-surface",
+                            ? "text-primary bg-accent/18 border-accent/35"
+                            : "text-on-surface-variant bg-white/[0.05] border-outline-variant hover:bg-white/[0.10] hover:text-on-surface",
                         )}
                       >
                         {mins}m
@@ -973,7 +976,7 @@ export function FocusWorkspace({
         {/* Active Card + Real Checklist */}
         <section
           aria-label="Cartão em foco e checklist"
-          className="lg:col-span-5 rounded-lg bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4"
+          className="lg:col-span-5 rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -985,7 +988,7 @@ export function FocusWorkspace({
             {selectedCard ? (
               <Link
                 href={`/?cardId=${encodeURIComponent(selectedCard.id)}`}
-                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
               >
                 <span>Ver no Quadro</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1032,7 +1035,7 @@ export function FocusWorkspace({
               action={
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-primary-container text-on-primary-container px-3.5 py-2 text-xs font-medium hover:bg-primary hover:text-on-primary transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent-fill text-white px-4 py-2 text-xs font-semibold hover:bg-accent transition-colors"
                 >
                   <span>Capturar primeira ideia</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1042,14 +1045,14 @@ export function FocusWorkspace({
           ) : selectedCard ? (
             <div className="flex flex-col gap-4">
               {/* Card Metadata */}
-              <div className="rounded-md bg-surface-container-lowest border border-outline-variant p-3.5 flex flex-col gap-2.5">
+              <div className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant p-4 flex flex-col gap-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono text-[11px] px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant">
+                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-outline-variant text-on-surface-variant">
                     {CARD_STATUS_LABELS[selectedCard.status]}
                   </span>
                   <span
                     className={cn(
-                      "font-mono text-[11px] px-2 py-0.5 rounded-sm",
+                      "text-[11px] font-medium px-2.5 py-0.5 rounded-full",
                       CARD_PRIORITY_META[selectedCard.priority].badgeClassName,
                     )}
                   >
@@ -1057,7 +1060,7 @@ export function FocusWorkspace({
                   </span>
                   {selectedCard.category ? (
                     <span
-                      className="text-[11px] font-medium px-2 py-0.5 rounded-sm"
+                      className="text-[11px] font-medium px-2.5 py-0.5 rounded-full"
                       style={{
                         color: selectedCard.category.color,
                         backgroundColor: hexToRgba(
@@ -1084,14 +1087,14 @@ export function FocusWorkspace({
                 {/* Task Progress Bar */}
                 {selectedCardTotalTasks > 0 ? (
                   <div className="flex flex-col gap-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-on-surface-variant tabular-nums">
+                    <div className="flex items-center justify-between text-xs text-on-surface-variant tabular-nums">
                       <span>Checklist do cartão</span>
-                      <span>
+                      <span className="font-medium">
                         {selectedCardCompletedTasks}/{selectedCardTotalTasks} (
                         {selectedCardProgressPct}%)
                       </span>
                     </div>
-                    <div className="h-1.5 w-full rounded-full bg-surface-container-high overflow-hidden">
+                    <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
                       <div
                         className="h-full bg-success origin-left transition-transform duration-200 ease-out"
                         style={{
@@ -1105,13 +1108,13 @@ export function FocusWorkspace({
 
               {/* Interactive Checklist */}
               {selectedCard.tasks.length === 0 ? (
-                <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-4 text-center flex flex-col gap-2">
+                <div className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant p-4 text-center flex flex-col gap-2">
                   <p className="text-xs text-on-surface-variant">
                     Este cartão ainda não possui passos no checklist.
                   </p>
                   <Link
                     href={`/?cardId=${encodeURIComponent(selectedCard.id)}`}
-                    className="text-xs font-medium text-primary hover:underline"
+                    className="text-xs font-semibold text-primary hover:underline"
                   >
                     Adicionar passos no Quadro →
                   </Link>
@@ -1133,18 +1136,18 @@ export function FocusWorkspace({
                           disabled={isUpdating}
                           aria-pressed={task.done}
                           className={cn(
-                            "w-full rounded-sm border px-3 py-2.5 flex items-start gap-2.5 text-left transition-colors duration-100 cursor-pointer disabled:opacity-60",
+                            "w-full rounded-xl border px-3.5 py-2.5 flex items-start gap-2.5 text-left transition-all duration-150 cursor-pointer disabled:opacity-60",
                             task.done
-                              ? "bg-surface-container-lowest/60 border-outline-variant/60 text-outline"
-                              : "bg-surface-container-lowest border-outline-variant text-on-surface hover:border-primary/40",
+                              ? "bg-surface-container-lowest/50 border-outline-variant text-outline"
+                              : "bg-surface-container-lowest/90 border-outline-variant text-on-surface hover:border-white/[0.16]",
                           )}
                         >
                           <span
                             className={cn(
-                              "mt-0.5 w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 transition-colors",
+                              "mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors",
                               task.done
                                 ? "bg-success border-success text-on-success"
-                                : "border-outline bg-surface-container",
+                                : "border-white/25 bg-white/[0.05]",
                             )}
                             aria-hidden="true"
                           >
@@ -1168,14 +1171,14 @@ export function FocusWorkspace({
               )}
             </div>
           ) : (
-            <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-4 flex flex-col gap-1.5">
+            <div className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant p-4 flex flex-col gap-1.5">
               <p className="text-sm font-medium text-on-surface">
                 Modo sessão livre
               </p>
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                O tempo focado continua sendo salvo normalmente na sua
-                telemetria. Se quiser marcar tarefas durante o bloco, selecione
-                um cartão acima.
+                O tempo focado continua sendo salvo normalmente no seu
+                histórico. Se quiser marcar tarefas durante o bloco, selecione um
+                cartão acima.
               </p>
             </div>
           )}
@@ -1185,7 +1188,7 @@ export function FocusWorkspace({
       {/* Recent Focus Sessions History */}
       <section
         aria-label="Histórico de sessões de foco"
-        className="rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4"
+        className="rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -1196,7 +1199,7 @@ export function FocusWorkspace({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs text-on-surface-variant bg-surface-container border border-outline-variant px-2.5 py-0.5 rounded-sm tabular-nums">
+            <span className="text-xs text-on-surface-variant bg-white/[0.06] border border-outline-variant px-2.5 py-0.5 rounded-full tabular-nums">
               {sessions.length}{" "}
               {sessions.length === 1 ? "registro" : "registros"}
             </span>
@@ -1207,6 +1210,7 @@ export function FocusWorkspace({
               onClick={() => void handleReloadHistory()}
               disabled={isReloadingHistory}
               aria-label="Atualizar histórico de sessões"
+              className="rounded-full"
             >
               {isReloadingHistory ? (
                 <Loader2
@@ -1232,7 +1236,7 @@ export function FocusWorkspace({
           <EmptyState
             compact
             title="Nenhum bloco registrado ainda"
-            description="Inicie seu primeiro Pomodoro de 30 minutos acima. Cada sessão concluída aparece aqui e alimenta sua telemetria no Painel."
+            description="Inicie seu primeiro Pomodoro de 30 minutos acima. Cada sessão concluída aparece aqui e atualiza o seu Painel."
           />
         ) : (
           <div className="flex flex-col gap-2">
@@ -1244,23 +1248,23 @@ export function FocusWorkspace({
               return (
                 <div
                   key={session.id}
-                  className="rounded-sm bg-surface-container-lowest border border-outline-variant px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="flex flex-col gap-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          "font-mono text-[11px] px-2 py-0.5 rounded-sm",
+                          "text-[11px] font-medium px-2.5 py-0.5 rounded-full",
                           modeMeta.className,
                         )}
                       >
                         {modeMeta.label}
                       </span>
-                      <span className="font-mono text-xs font-medium text-on-surface tabular-nums">
+                      <span className="text-xs font-semibold text-on-surface tabular-nums">
                         {session.completedMinutes} min
                       </span>
                       {session.status === "CANCELLED" ? (
-                        <span className="font-mono text-[11px] text-outline px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant">
+                        <span className="text-[11px] text-outline px-2 py-0.5 rounded-full bg-white/[0.06] border border-outline-variant">
                           Cancelado
                         </span>
                       ) : null}
@@ -1286,7 +1290,7 @@ export function FocusWorkspace({
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                    <span className="font-mono text-xs text-outline tabular-nums">
+                    <span className="text-xs text-outline tabular-nums">
                       {formatSessionTimestampBr(session.startedAt)}
                     </span>
 
@@ -1324,7 +1328,7 @@ export function FocusWorkspace({
                         size="icon"
                         onClick={() => setConfirmDeleteId(session.id)}
                         aria-label={`Excluir sessão de ${session.completedMinutes} minutos`}
-                        className="text-outline hover:text-danger hover:bg-danger/10"
+                        className="text-outline hover:text-danger hover:bg-danger/12"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </Button>

@@ -132,10 +132,10 @@ export function CategoriesManager({
   };
 
   return (
-    <div className="flex flex-col gap-6 p-4 sm:p-6 min-h-full">
+    <div className="flex flex-col gap-6 p-5 sm:p-7 min-h-full">
       {/* Header */}
       <header className="flex flex-col gap-1">
-        <h1 className="font-headline text-[26px] sm:text-[28px] font-bold leading-9 tracking-tight text-on-surface">
+        <h1 className="font-headline text-[26px] sm:text-[30px] font-bold leading-tight tracking-[-0.02em] text-on-surface">
           Configurações
         </h1>
         <p className="text-sm text-on-surface-variant">
@@ -155,7 +155,7 @@ export function CategoriesManager({
         {/* Left: Create Category Form */}
         <section
           aria-label="Criar nova categoria"
-          className="lg:col-span-5 rounded-md bg-surface-container border border-outline-variant p-5 flex flex-col gap-4"
+          className="lg:col-span-5 rounded-2xl bg-surface-container border border-white/[0.10] p-5 flex flex-col gap-4"
         >
           <div className="flex items-center gap-2">
             <Palette className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -196,10 +196,10 @@ export function CategoriesManager({
                       aria-label={`Escolher cor ${preset.label}`}
                       aria-pressed={selected}
                       className={cn(
-                        "w-8 h-8 rounded-sm border flex items-center justify-center transition-transform cursor-pointer",
+                        "w-8 h-8 rounded-full border flex items-center justify-center transition-transform cursor-pointer",
                         selected
-                          ? "border-on-surface scale-105 ring-2 ring-primary/40"
-                          : "border-outline-variant hover:scale-105",
+                          ? "border-white scale-110 ring-2 ring-accent/45"
+                          : "border-white/15 hover:scale-105",
                       )}
                       style={{ backgroundColor: preset.hex }}
                     />
@@ -210,17 +210,17 @@ export function CategoriesManager({
               <div className="flex items-center gap-2 pt-1">
                 <input
                   type="color"
-                  value={HEX_COLOR_REGEX.test(color) ? color : "#38BDF8"}
+                  value={HEX_COLOR_REGEX.test(color) ? color : "#0A84FF"}
                   onChange={(event) => setColor(event.target.value.toUpperCase())}
                   aria-label="Seletor de cor personalizada"
-                  className="w-10 h-9 rounded-sm bg-surface-container-lowest border border-outline-variant p-1 cursor-pointer"
+                  className="w-10 h-9 rounded-[10px] bg-white/[0.06] border border-white/[0.10] p-1 cursor-pointer"
                 />
                 <Input
                   type="text"
                   value={color}
                   onChange={(event) => setColor(event.target.value)}
                   aria-label="Código hexadecimal da cor"
-                  placeholder="#38BDF8"
+                  placeholder="#0A84FF"
                   maxLength={7}
                   className="font-mono text-xs uppercase"
                 />
@@ -228,14 +228,14 @@ export function CategoriesManager({
             </div>
 
             {/* Live Preview Chip */}
-            <div className="rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2.5 flex items-center justify-between">
+            <div className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant px-3.5 py-2.5 flex items-center justify-between">
               <span className="text-xs text-outline">Prévia no cartão:</span>
               <span
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-xs font-medium"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium"
                 style={{
-                  color: HEX_COLOR_REGEX.test(color) ? color : "#8ED5FF",
+                  color: HEX_COLOR_REGEX.test(color) ? color : "#64D2FF",
                   backgroundColor: hexToRgba(color, 0.14),
-                  border: `1px solid ${hexToRgba(color, 0.35)}`,
+                  border: `1px solid ${hexToRgba(color, 0.30)}`,
                 }}
               >
                 <span
@@ -243,7 +243,7 @@ export function CategoriesManager({
                   style={{
                     backgroundColor: HEX_COLOR_REGEX.test(color)
                       ? color
-                      : "#8ED5FF",
+                      : "#64D2FF",
                   }}
                   aria-hidden="true"
                 />
@@ -256,7 +256,7 @@ export function CategoriesManager({
               variant="primary"
               size="md"
               disabled={isCreating}
-              className="w-full"
+              className="w-full rounded-full"
             >
               {isCreating ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -271,7 +271,7 @@ export function CategoriesManager({
         {/* Right: Categories List */}
         <section
           aria-label="Categorias cadastradas"
-          className="lg:col-span-7 rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4"
+          className="lg:col-span-7 rounded-2xl bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -280,7 +280,7 @@ export function CategoriesManager({
                 Categorias ativas
               </h2>
             </div>
-            <span className="font-mono text-xs text-on-surface-variant bg-surface-container border border-outline-variant px-2 py-0.5 rounded-sm tabular-nums">
+            <span className="text-xs text-on-surface-variant bg-white/[0.06] border border-outline-variant px-2.5 py-0.5 rounded-full tabular-nums">
               {categories.length}{" "}
               {categories.length === 1 ? "categoria" : "categorias"}
             </span>
@@ -302,11 +302,11 @@ export function CategoriesManager({
                 return (
                   <div
                     key={category.id}
-                    className="rounded-sm bg-surface-container-lowest border border-outline-variant px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className="w-3.5 h-3.5 rounded-full shrink-0 border border-outline-variant"
+                        className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/15"
                         style={{ backgroundColor: category.color }}
                         aria-hidden="true"
                       />
@@ -321,7 +321,7 @@ export function CategoriesManager({
                     </div>
 
                     <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                      <span className="font-mono text-xs text-on-surface-variant bg-surface-container-low border border-outline-variant px-2 py-0.5 rounded-sm tabular-nums">
+                      <span className="text-xs text-on-surface-variant bg-white/[0.06] border border-outline-variant px-2.5 py-0.5 rounded-full tabular-nums">
                         {cardsCount} {cardsCount === 1 ? "cartão" : "cartões"}
                       </span>
 
@@ -359,7 +359,7 @@ export function CategoriesManager({
                           size="icon"
                           onClick={() => setConfirmDeleteId(category.id)}
                           aria-label={`Excluir categoria ${category.name}`}
-                          className="text-outline hover:text-danger hover:bg-danger/10"
+                          className="text-outline hover:text-danger hover:bg-danger/12"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </Button>

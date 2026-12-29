@@ -36,13 +36,13 @@ export function KanbanCardSurface({
     <article
       onClick={onClick}
       className={cn(
-        "rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5",
-        "transition-colors duration-100 ease-out select-none",
+        "rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-2.5",
+        "transition-all duration-150 ease-out select-none shadow-[0_1px_2px_rgba(0,0,0,0.22)]",
         !isOverlay &&
-          "hover:border-primary/60 hover:bg-surface-container cursor-pointer",
+          "hover:border-white/[0.15] hover:bg-surface-container cursor-pointer",
         isOverlay &&
-          "border-primary bg-surface-container scale-[1.02] rotate-[1.5deg] cursor-grabbing ring-1 ring-primary/40",
-        isDragging && "opacity-35 border-dashed border-primary/50",
+          "border-accent/70 bg-surface-container scale-[1.02] rotate-[1deg] cursor-grabbing shadow-[0_18px_40px_rgba(0,0,0,0.55)] ring-1 ring-accent/35",
+        isDragging && "opacity-35 border-dashed border-accent/50",
       )}
     >
       {/* Top Meta Row: Category + Priority + Dedicated Drag Handle */}
@@ -50,11 +50,11 @@ export function KanbanCardSurface({
         <div className="flex items-center gap-1.5 min-w-0">
           {card.category ? (
             <span
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm text-xs font-medium truncate max-w-[165px]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium truncate max-w-[165px]"
               style={{
                 color: card.category.color,
                 backgroundColor: hexToRgba(card.category.color, 0.14),
-                border: `1px solid ${hexToRgba(card.category.color, 0.3)}`,
+                border: `1px solid ${hexToRgba(card.category.color, 0.28)}`,
               }}
             >
               <span
@@ -65,7 +65,7 @@ export function KanbanCardSurface({
               <span className="truncate">{card.category.name}</span>
             </span>
           ) : (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-medium text-on-surface-variant bg-surface-container-high border border-outline-variant">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium text-on-surface-variant bg-white/[0.06] border border-outline-variant">
               Geral
             </span>
           )}
@@ -73,13 +73,13 @@ export function KanbanCardSurface({
 
         <div className="flex items-center gap-1.5 shrink-0">
           {isDone ? (
-            <span className="px-2 py-0.5 rounded-sm text-xs font-medium text-success bg-success/10 border border-success/25">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-medium text-success bg-success/12 border border-success/25">
               Concluído
             </span>
           ) : (
             <span
               className={cn(
-                "px-2 py-0.5 rounded-sm text-xs font-medium",
+                "px-2.5 py-0.5 rounded-full text-xs font-medium",
                 priorityMeta.badgeClassName,
               )}
             >
@@ -99,7 +99,7 @@ export function KanbanCardSurface({
       </div>
 
       {/* Title */}
-      <h3 className="font-title text-[15px] font-semibold leading-[22px] text-on-surface break-words">
+      <h3 className="font-title text-[15px] font-semibold leading-[22px] text-on-surface break-words tracking-[-0.01em]">
         {card.title}
       </h3>
 
@@ -116,13 +116,13 @@ export function KanbanCardSurface({
           {visibleTags.map((tag) => (
             <span
               key={tag.id}
-              className="font-mono text-[11px] text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm"
+              className="text-[11px] font-medium text-on-surface-variant bg-white/[0.06] px-2 py-0.5 rounded-md"
             >
               #{tag.name}
             </span>
           ))}
           {extraTags > 0 ? (
-            <span className="font-mono text-[11px] text-outline bg-surface-container-high px-1.5 py-0.5 rounded-sm tabular-nums">
+            <span className="text-[11px] font-medium text-outline bg-white/[0.06] px-2 py-0.5 rounded-md tabular-nums">
               +{extraTags}
             </span>
           ) : null}
@@ -131,15 +131,15 @@ export function KanbanCardSurface({
 
       {/* Footer: Tasks Progress + Goal */}
       {totalTasks > 0 || card.goal ? (
-        <div className="pt-2 border-t border-outline-variant flex flex-col gap-1.5">
+        <div className="pt-2.5 border-t border-outline-variant flex flex-col gap-1.5">
           {totalTasks > 0 ? (
             <>
               <div className="flex items-center justify-between">
                 <span
                   className={cn(
-                    "font-mono text-xs tabular-nums",
+                    "text-xs tabular-nums",
                     isDone || progressPct === 100
-                      ? "text-success"
+                      ? "text-success font-medium"
                       : "text-on-surface-variant",
                   )}
                 >
@@ -148,7 +148,7 @@ export function KanbanCardSurface({
                 </span>
                 <span
                   className={cn(
-                    "font-mono text-xs tabular-nums",
+                    "text-xs font-medium tabular-nums",
                     isDone || progressPct === 100
                       ? "text-success"
                       : progressPct > 0
@@ -159,13 +159,13 @@ export function KanbanCardSurface({
                   {progressPct}%
                 </span>
               </div>
-              <div className="w-full h-1 rounded-full bg-surface-container-highest overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
                 <div
                   className={cn(
                     "h-full w-full origin-left rounded-full transition-transform duration-200 ease-out",
                     isDone || progressPct === 100
                       ? "bg-success"
-                      : "bg-primary-container",
+                      : "bg-accent",
                   )}
                   style={{ transform: `scaleX(${progressPct / 100})` }}
                 />
@@ -225,7 +225,7 @@ export function KanbanCard({ card, onSelect }: KanbanCardProps) {
         listeners?.onKeyDown?.(event);
       }}
       aria-label={`Mover cartão ${card.title}`}
-      className="inline-flex items-center justify-center p-1 -m-1 rounded-sm text-outline hover:text-primary hover:bg-surface-container-high cursor-grab active:cursor-grabbing transition-colors shrink-0"
+      className="inline-flex items-center justify-center p-1 -m-1 rounded-md text-outline hover:text-on-surface hover:bg-white/[0.08] cursor-grab active:cursor-grabbing transition-colors shrink-0"
     >
       <GripVertical className="h-3.5 w-3.5" aria-hidden="true" />
     </button>
@@ -247,7 +247,7 @@ export function KanbanCard({ card, onSelect }: KanbanCardProps) {
           onSelect(card);
         }
       }}
-      className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <KanbanCardSurface
         card={card}

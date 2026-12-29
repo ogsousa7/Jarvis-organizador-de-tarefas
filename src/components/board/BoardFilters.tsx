@@ -38,13 +38,18 @@ export function BoardFilters({
   return (
     <section
       aria-label="Filtros do quadro"
-      className="flex flex-col xl:flex-row xl:items-center justify-between gap-3"
+      className={cn(
+        "flex flex-col xl:flex-row xl:items-center justify-between gap-3 transition-all duration-150",
+        hasActiveFilter
+          ? "liquid-glass rounded-2xl px-3.5 py-2.5"
+          : "",
+      )}
     >
       {/* Left: Search + Category Chips */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative flex items-center w-full sm:w-64">
           <Search
-            className="h-4 w-4 text-outline absolute left-3 pointer-events-none"
+            className="h-4 w-4 text-outline absolute left-3.5 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -55,7 +60,7 @@ export function BoardFilters({
             }
             aria-label="Buscar cartões"
             placeholder="Buscar ideias ou tarefas…"
-            className="w-full rounded-sm bg-surface-container-lowest border border-outline-variant pl-9 pr-3 py-1.5 text-xs text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-100"
+            className="w-full rounded-full bg-white/[0.06] border border-white/[0.10] pl-9 pr-3.5 py-1.5 text-xs text-on-surface placeholder:text-outline focus:border-accent focus:bg-white/[0.09] focus:ring-2 focus:ring-accent/25 focus:outline-none transition-all duration-150"
           />
         </div>
 
@@ -65,10 +70,10 @@ export function BoardFilters({
           aria-pressed={filters.categoryId === ""}
           onClick={() => onChange({ ...filters, categoryId: "" })}
           className={cn(
-            "inline-flex items-center rounded-sm px-3 py-1.5 text-xs font-medium border transition-colors duration-100 cursor-pointer",
+            "inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium border transition-all duration-150 cursor-pointer",
             filters.categoryId === ""
-              ? "bg-primary/15 text-primary border-primary/40"
-              : "bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container-high hover:text-on-surface",
+              ? "bg-accent/18 text-primary border-accent/35"
+              : "bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container hover:text-on-surface",
           )}
         >
           Todas
@@ -88,10 +93,10 @@ export function BoardFilters({
                 })
               }
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-medium border transition-colors duration-100 cursor-pointer",
+                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-all duration-150 cursor-pointer",
                 selected
-                  ? "bg-primary/15 text-primary border-primary/40"
-                  : "bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container-high hover:text-on-surface",
+                  ? "bg-accent/18 text-primary border-accent/35"
+                  : "bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container hover:text-on-surface",
               )}
             >
               <span
@@ -109,7 +114,7 @@ export function BoardFilters({
       <div className="flex flex-wrap items-center gap-2 shrink-0">
         <div className="relative flex items-center">
           <Tag
-            className="h-3.5 w-3.5 text-outline absolute left-2.5 pointer-events-none"
+            className="h-3.5 w-3.5 text-outline absolute left-3 pointer-events-none"
             aria-hidden="true"
           />
           <Select
@@ -118,7 +123,7 @@ export function BoardFilters({
             onChange={(event) =>
               onChange({ ...filters, tag: event.target.value })
             }
-            className="w-40 pl-8 py-1.5 text-xs bg-surface-container-low"
+            className="w-40 pl-8 py-1.5 text-xs rounded-full bg-surface-container-low border-outline-variant"
           >
             <option value="">Tag: Todas</option>
             {availableTags.map((tagName) => (
@@ -131,7 +136,7 @@ export function BoardFilters({
 
         <div className="relative flex items-center">
           <Flag
-            className="h-3.5 w-3.5 text-outline absolute left-2.5 pointer-events-none"
+            className="h-3.5 w-3.5 text-outline absolute left-3 pointer-events-none"
             aria-hidden="true"
           />
           <Select
@@ -140,7 +145,7 @@ export function BoardFilters({
             onChange={(event) =>
               onChange({ ...filters, goalId: event.target.value })
             }
-            className="w-48 pl-8 py-1.5 text-xs bg-surface-container-low"
+            className="w-48 pl-8 py-1.5 text-xs rounded-full bg-surface-container-low border-outline-variant"
           >
             <option value="">Objetivo: Todos</option>
             {goals.map((goal) => (
@@ -155,7 +160,7 @@ export function BoardFilters({
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium text-primary bg-primary/10 border border-primary/30 hover:bg-primary/20 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-primary bg-accent/15 border border-accent/30 hover:bg-accent/25 transition-colors cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Limpar filtros</span>

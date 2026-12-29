@@ -129,13 +129,13 @@ export function Modal({
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-          transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
+          transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               onClose();
             }
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-scrim/75 backdrop-blur-[2px] p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[6px] p-3 sm:p-6 overflow-y-auto"
         >
           <motion.div
             ref={dialogRef}
@@ -147,17 +147,17 @@ export function Modal({
             initial={
               prefersReducedMotion
                 ? { opacity: 1 }
-                : { opacity: 0, scale: 0.98, y: 8 }
+                : { opacity: 0, scale: 0.97, y: 10 }
             }
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, scale: 0.98, y: 6 }
+                : { opacity: 0, scale: 0.97, y: 8 }
             }
-            transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
             className={cn(
-              "w-full my-auto rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col max-h-[92vh] focus:outline-none",
+              "w-full my-auto rounded-[20px] liquid-glass-sheet overflow-hidden flex flex-col max-h-[92vh] focus:outline-none",
               maxWidthClassName,
             )}
           >

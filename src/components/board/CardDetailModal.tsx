@@ -514,7 +514,7 @@ function CardDetailForm({
   return (
     <form onSubmit={handleSaveCard} className="flex flex-col min-h-0 flex-1">
       {/* Modal Header */}
-      <header className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-outline-variant bg-surface-container-low shrink-0">
+      <header className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-separator bg-white/[0.02] shrink-0">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <FileEdit
             className="h-5 w-5 text-primary shrink-0"
@@ -528,20 +528,18 @@ function CardDetailForm({
             aria-label="Título do cartão"
             placeholder="Título da ideia ou tarefa"
             maxLength={160}
-            className="w-full bg-transparent border-0 p-0 font-headline text-lg sm:text-[22px] font-semibold leading-7 text-on-surface placeholder:text-outline focus:outline-none focus:ring-0"
+            className="w-full bg-transparent border-0 p-0 font-headline text-lg sm:text-[22px] font-semibold leading-7 tracking-[-0.015em] text-on-surface placeholder:text-outline focus:outline-none focus:ring-0"
           />
         </div>
-        <Button
+        <button
           type="button"
-          variant="secondary"
-          size="icon"
           onClick={onClose}
           disabled={isDeleting || isSaving}
           aria-label="Fechar detalhes do cartão"
-          className="shrink-0"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.08] text-on-surface-variant hover:bg-white/[0.15] hover:text-on-surface transition-colors cursor-pointer disabled:opacity-45 shrink-0"
         >
           <X className="h-4 w-4" aria-hidden="true" />
-        </Button>
+        </button>
       </header>
 
       {/* Modal Body */}
@@ -648,7 +646,7 @@ function CardDetailForm({
               {tags.map((tagName) => (
                 <span
                   key={tagName}
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-2.5 py-1 font-mono text-xs"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] text-on-surface border border-white/[0.10] px-2.5 py-1 text-xs font-medium"
                 >
                   <span>#{tagName}</span>
                   <button
@@ -681,7 +679,7 @@ function CardDetailForm({
                     placeholder="ex.: python"
                     aria-label="Nome da nova tag"
                     autoFocus
-                    className="w-32 py-1 px-2 text-xs font-mono"
+                    className="w-32 py-1 px-2.5 text-xs"
                   />
                   <Button
                     type="button"
@@ -689,14 +687,14 @@ function CardDetailForm({
                     size="sm"
                     onClick={handleAddTag}
                   >
-                    OK
+                    Adicionar
                   </Button>
                 </div>
               ) : (
                 <button
                   type="button"
                   onClick={() => setShowTagInput(true)}
-                  className="inline-flex items-center gap-1 rounded-sm bg-surface-container-lowest text-primary border border-outline-variant px-2.5 py-1 text-xs font-medium hover:border-primary/50 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-white/[0.05] text-primary border border-white/[0.12] px-3 py-1 text-xs font-medium hover:bg-white/[0.10] transition-colors cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Adicionar tag</span>
@@ -708,24 +706,24 @@ function CardDetailForm({
           {/* Checklist: Próximos passos */}
           <section
             aria-label="Próximos passos"
-            className="flex flex-col gap-3 pt-4 border-t border-outline-variant"
+            className="flex flex-col gap-3 pt-4 border-t border-separator"
           >
             <div className="flex items-center justify-between">
               <h2 className="font-title text-[15px] font-semibold text-on-surface">
                 Próximos passos
               </h2>
-              <span className="font-mono text-xs text-primary tabular-nums">
+              <span className="text-xs font-medium text-primary tabular-nums">
                 {doneTasks}/{totalTasks} concluídos ({progressPct}%)
               </span>
             </div>
 
-            <div className="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
               <div
                 className={cn(
                   "h-full w-full origin-left rounded-full transition-transform duration-200 ease-out",
                   progressPct === 100 && totalTasks > 0
                     ? "bg-success"
-                    : "bg-primary-container",
+                    : "bg-accent",
                 )}
                 style={{ transform: `scaleX(${progressPct / 100})` }}
               />
@@ -744,7 +742,7 @@ function CardDetailForm({
                   return (
                     <div
                       key={task.id}
-                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-primary/40 transition-colors group"
+                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant hover:border-white/[0.15] transition-colors group"
                     >
                       <button
                         type="button"
@@ -766,10 +764,10 @@ function CardDetailForm({
                           }
                           transition={{ duration: 0.18 }}
                           className={cn(
-                            "w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 transition-colors",
+                            "w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors",
                             task.done
-                              ? "bg-primary-container border-primary-container text-on-primary-container"
-                              : "bg-surface-container border-outline",
+                              ? "bg-accent border-accent text-white"
+                              : "bg-white/[0.05] border-white/25",
                           )}
                         >
                           {task.done ? (
@@ -796,7 +794,7 @@ function CardDetailForm({
                         onClick={() => void handleDeleteTask(task)}
                         disabled={isBusy}
                         aria-label={`Excluir tarefa ${task.title}`}
-                        className="text-outline hover:text-danger transition-colors p-1 rounded-sm opacity-75 group-hover:opacity-100 cursor-pointer shrink-0"
+                        className="text-outline hover:text-danger transition-colors p-1 rounded-lg opacity-75 group-hover:opacity-100 cursor-pointer shrink-0"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -844,11 +842,11 @@ function CardDetailForm({
           </section>
         </div>
 
-        {/* Right Column: Sugestões do JARVIS (Active AI Telemetry HUD) */}
+        {/* Right Column: Sugestões do JARVIS */}
         <aside className="lg:col-span-5 flex flex-col gap-4">
           <section
             aria-label="Sugestões do JARVIS"
-            className="rounded-md bg-surface-container-low border border-primary/35 p-4 flex flex-col gap-4"
+            className="rounded-2xl bg-surface-container-low/95 border border-outline-variant p-4 flex flex-col gap-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -860,15 +858,15 @@ function CardDetailForm({
                   {aiInsight ? (
                     <span
                       className={cn(
-                        "mt-1 inline-flex items-center self-start font-mono text-[11px] px-1.5 py-0.5 rounded-sm border",
+                        "mt-1 inline-flex items-center self-start text-[11px] font-medium px-2 py-0.5 rounded-full border",
                         aiInsight.source === "GEMINI"
-                          ? "text-primary bg-primary/10 border-primary/30"
-                          : "text-warning bg-warning/10 border-warning/30",
+                          ? "text-cyan bg-cyan/12 border-cyan/25"
+                          : "text-warning bg-warning/12 border-warning/25",
                       )}
                     >
                       {aiInsight.source === "GEMINI"
                         ? "Gemini API"
-                        : "Modo Local"}
+                        : "Modo local"}
                     </span>
                   ) : null}
                 </div>
@@ -881,6 +879,7 @@ function CardDetailForm({
                 onClick={() => void handleAnalyzeWithJarvis()}
                 disabled={isAnalyzing || isDeleting}
                 aria-busy={isAnalyzing}
+                className="rounded-full"
               >
                 {isAnalyzing ? (
                   <Loader2
@@ -904,25 +903,25 @@ function CardDetailForm({
 
             {aiInsight ? (
               <>
-                {/* Tactical Radar SVG + Real Segmented Precision Gauges */}
-                <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-3.5 flex flex-col sm:flex-row items-center gap-4">
+                {/* Score Radar + Precision Gauges */}
+                <div className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant p-3.5 flex flex-col sm:flex-row items-center gap-4">
                   <svg
                     width="112"
                     height="104"
                     viewBox="0 0 112 104"
                     fill="none"
                     role="img"
-                    aria-label={`Radar tático: Potencial ${aiInsight.potential} de 5, Esforço ${aiInsight.effort} de 5, Custo ${aiInsight.cost} de 5`}
+                    aria-label={`Radar de avaliação: Potencial ${aiInsight.potential} de 5, Esforço ${aiInsight.effort} de 5, Custo ${aiInsight.cost} de 5`}
                     className="shrink-0"
                   >
                     <polygon
                       points="56,10 98,82 14,82"
-                      stroke="var(--jarvis-outline-variant)"
+                      stroke="rgba(255,255,255,0.14)"
                       strokeWidth="1"
                     />
                     <polygon
                       points="56,28 82,73 30,73"
-                      stroke="var(--jarvis-outline-variant)"
+                      stroke="rgba(255,255,255,0.08)"
                       strokeWidth="1"
                       strokeDasharray="2 2"
                     />
@@ -931,7 +930,7 @@ function CardDetailForm({
                       y1="54"
                       x2="56"
                       y2="10"
-                      stroke="var(--jarvis-outline-variant)"
+                      stroke="rgba(255,255,255,0.10)"
                       strokeWidth="1"
                     />
                     <line
@@ -939,7 +938,7 @@ function CardDetailForm({
                       y1="54"
                       x2="98"
                       y2="82"
-                      stroke="var(--jarvis-outline-variant)"
+                      stroke="rgba(255,255,255,0.10)"
                       strokeWidth="1"
                     />
                     <line
@@ -947,21 +946,21 @@ function CardDetailForm({
                       y1="54"
                       x2="14"
                       y2="82"
-                      stroke="var(--jarvis-outline-variant)"
+                      stroke="rgba(255,255,255,0.10)"
                       strokeWidth="1"
                     />
                     <polygon
                       points={radar.polygonPoints}
-                      fill="var(--jarvis-primary-container)"
+                      fill="var(--apple-accent)"
                       fillOpacity="0.22"
-                      stroke="var(--jarvis-primary-container)"
+                      stroke="var(--jarvis-cyan)"
                       strokeWidth="1.5"
                     />
                     <circle
                       cx={radar.potentialPoint[0]}
                       cy={radar.potentialPoint[1]}
                       r="3.2"
-                      fill="var(--jarvis-primary)"
+                      fill="var(--apple-accent)"
                     />
                     <circle
                       cx={radar.costPoint[0]}
@@ -981,9 +980,9 @@ function CardDetailForm({
                       textAnchor="middle"
                       fill="var(--jarvis-outline)"
                       fontSize="8"
-                      fontFamily="monospace"
+                      fontFamily="var(--font-sans)"
                     >
-                      POT
+                      Pot.
                     </text>
                     <text
                       x="101"
@@ -991,9 +990,9 @@ function CardDetailForm({
                       textAnchor="end"
                       fill="var(--jarvis-outline)"
                       fontSize="8"
-                      fontFamily="monospace"
+                      fontFamily="var(--font-sans)"
                     >
-                      CUS
+                      Custo
                     </text>
                     <text
                       x="11"
@@ -1001,9 +1000,9 @@ function CardDetailForm({
                       textAnchor="start"
                       fill="var(--jarvis-outline)"
                       fontSize="8"
-                      fontFamily="monospace"
+                      fontFamily="var(--font-sans)"
                     >
-                      ESF
+                      Esf.
                     </text>
                   </svg>
 
@@ -1014,7 +1013,7 @@ function CardDetailForm({
                         <span className="text-xs font-medium text-on-surface-variant">
                           Potencial
                         </span>
-                        <span className="font-mono text-xs text-primary tabular-nums">
+                        <span className="text-xs font-medium text-primary tabular-nums">
                           {aiInsight.potential}/5 ·{" "}
                           {SCORE_LEVEL_LABELS[aiInsight.potential] ?? "Médio"}
                         </span>
@@ -1027,10 +1026,10 @@ function CardDetailForm({
                           <span
                             key={step}
                             className={cn(
-                              "h-1.5 rounded-sm transition-colors",
+                              "h-1.5 rounded-full transition-colors",
                               step <= aiInsight.potential
-                                ? "bg-primary-container"
-                                : "bg-surface-container-highest",
+                                ? "bg-accent"
+                                : "bg-white/[0.10]",
                             )}
                           />
                         ))}
@@ -1043,7 +1042,7 @@ function CardDetailForm({
                         <span className="text-xs font-medium text-on-surface-variant">
                           Esforço
                         </span>
-                        <span className="font-mono text-xs text-warning tabular-nums">
+                        <span className="text-xs font-medium text-warning tabular-nums">
                           {aiInsight.effort}/5 ·{" "}
                           {SCORE_LEVEL_LABELS[aiInsight.effort] ?? "Médio"}
                         </span>
@@ -1056,10 +1055,10 @@ function CardDetailForm({
                           <span
                             key={step}
                             className={cn(
-                              "h-1.5 rounded-sm transition-colors",
+                              "h-1.5 rounded-full transition-colors",
                               step <= aiInsight.effort
                                 ? "bg-warning"
-                                : "bg-surface-container-highest",
+                                : "bg-white/[0.10]",
                             )}
                           />
                         ))}
@@ -1072,7 +1071,7 @@ function CardDetailForm({
                         <span className="text-xs font-medium text-on-surface-variant">
                           Custo
                         </span>
-                        <span className="font-mono text-xs text-success tabular-nums">
+                        <span className="text-xs font-medium text-success tabular-nums">
                           {aiInsight.cost}/5 ·{" "}
                           {SCORE_LEVEL_LABELS[aiInsight.cost] ?? "Médio"}
                         </span>
@@ -1085,10 +1084,10 @@ function CardDetailForm({
                           <span
                             key={step}
                             className={cn(
-                              "h-1.5 rounded-sm transition-colors",
+                              "h-1.5 rounded-full transition-colors",
                               step <= aiInsight.cost
                                 ? "bg-success"
-                                : "bg-surface-container-highest",
+                                : "bg-white/[0.10]",
                             )}
                           />
                         ))}
@@ -1097,10 +1096,10 @@ function CardDetailForm({
                   </div>
                 </div>
 
-                {/* Tactical Summary */}
-                <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-3.5 flex flex-col gap-1.5">
-                  <span className="font-mono text-[11px] uppercase tracking-wide text-primary">
-                    Leitura tática
+                {/* Summary */}
+                <div className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant p-3.5 flex flex-col gap-1.5">
+                  <span className="text-xs font-semibold text-cyan">
+                    Resumo do JARVIS
                   </span>
                   <p className="text-xs text-on-surface leading-relaxed">
                     {aiInsight.summary}
@@ -1113,7 +1112,7 @@ function CardDetailForm({
                     <span className="text-xs font-medium text-on-surface-variant">
                       Próximos passos sugeridos
                     </span>
-                    <span className="font-mono text-[11px] text-outline tabular-nums">
+                    <span className="text-xs text-outline tabular-nums">
                       {aiInsight.suggestedSteps.length} ações
                     </span>
                   </div>
@@ -1127,11 +1126,11 @@ function CardDetailForm({
                       return (
                         <li
                           key={`${index}-${stepKey}`}
-                          className="rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2.5 flex items-start justify-between gap-2.5"
+                          className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant px-3.5 py-2.5 flex items-start justify-between gap-2.5"
                         >
                           <div className="flex items-start gap-2 min-w-0">
-                            <span className="font-mono text-[11px] text-primary tabular-nums mt-0.5 shrink-0">
-                              0{index + 1}
+                            <span className="text-xs font-semibold text-primary tabular-nums mt-0.5 shrink-0">
+                              {index + 1}.
                             </span>
                             <span className="text-xs text-on-surface leading-relaxed break-words">
                               {step}
@@ -1145,9 +1144,9 @@ function CardDetailForm({
                             disabled={alreadyAdded || addingStepKey !== null}
                             onClick={() => void handleAddSuggestedStep(step)}
                             className={cn(
-                              "shrink-0 px-2 py-1 text-[11px]",
+                              "shrink-0 px-2.5 py-1 text-[11px] rounded-full",
                               alreadyAdded
-                                ? "text-success border border-success/30 bg-success/10"
+                                ? "text-success border border-success/25 bg-success/12"
                                 : "",
                             )}
                           >
@@ -1172,14 +1171,14 @@ function CardDetailForm({
                 </div>
               </>
             ) : (
-              <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-4 flex flex-col gap-3">
-                <p className="text-xs font-medium text-on-surface">
-                  Nenhuma análise tática salva para este cartão
+              <div className="rounded-xl bg-surface-container-lowest/90 border border-outline-variant p-4 flex flex-col gap-2">
+                <p className="text-xs font-semibold text-on-surface">
+                  Nenhuma análise salva para este cartão
                 </p>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Acione o JARVIS para calcular Potencial, Esforço e Custo (1 a
-                  5), gerar uma leitura tática direta e sugerir 3 próximos
-                  passos prontos para adicionar ao checklist com um clique.
+                  Acione o JARVIS para estimar Potencial, Esforço e Custo (1 a
+                  5), gerar um resumo direto e sugerir 3 próximos passos prontos
+                  para adicionar ao checklist.
                 </p>
               </div>
             )}
@@ -1188,7 +1187,7 @@ function CardDetailForm({
       </div>
 
       {/* Modal Footer */}
-      <footer className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-outline-variant bg-surface-container-low shrink-0">
+      <footer className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-separator bg-white/[0.02] shrink-0">
         <div>
           {confirmingDelete ? (
             <div className="flex items-center gap-2">
