@@ -236,24 +236,24 @@ export function DashboardView({
 
   return (
     <div className="flex flex-col gap-6 p-4 sm:p-6 min-h-full">
-      {/* Horizontal Hero Banner with exclusive /images/jarvis-hero-hud.jpg */}
-      <header className="relative rounded-lg overflow-hidden border border-primary/40 bg-surface-container min-h-[156px] flex items-center">
+      {/* Horizontal Hero Banner with exclusive /images/jarvis-hero-face-hud.jpg */}
+      <header className="relative rounded-lg overflow-hidden border border-primary/40 bg-surface-container-lowest min-h-[196px] sm:min-h-[216px] flex items-center">
         <Image
-          src="/images/jarvis-hero-hud.jpg"
-          alt="Banner tático do painel JARVIS em tons escuros com anéis ciano"
+          src="/images/jarvis-hero-face-hud.jpg"
+          alt="Rosto holográfico tático do JARVIS no painel de controle"
           width={1344}
           height={756}
           sizes="100vw"
           priority
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
+          className="absolute inset-0 h-full w-full object-cover object-[right_22%] opacity-85"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/95 via-surface-container/85 to-surface-container/35"
+          className="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/85 via-55% to-surface-container-lowest/15"
         />
 
-        <div className="relative z-10 w-full px-5 sm:px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex flex-col gap-2 max-w-2xl">
+        <div className="relative z-10 w-full px-5 sm:px-7 py-6 flex flex-col items-start gap-4 max-w-2xl">
+          <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
               <span
                 className="w-2 h-2 rounded-full bg-primary-container"
@@ -301,7 +301,7 @@ export function DashboardView({
 
           <Link
             href="/"
-            className="self-start md:self-center shrink-0 inline-flex items-center gap-2 rounded-sm bg-primary-container text-on-primary-container px-4 py-2 text-sm font-medium hover:bg-primary hover:text-on-primary transition-colors duration-100"
+            className="inline-flex items-center gap-2 rounded-sm bg-primary-container text-on-primary-container px-4 py-2 text-sm font-medium hover:bg-primary hover:text-on-primary transition-colors duration-100"
           >
             <span>Abrir Quadro</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

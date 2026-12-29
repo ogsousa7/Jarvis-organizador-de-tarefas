@@ -7,10 +7,10 @@ import {
   FileEdit,
   Loader2,
   Plus,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
+import { JarvisAvatar } from "@/components/layout/JarvisAvatar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
@@ -683,11 +683,8 @@ function CardDetailForm({
         <aside className="lg:col-span-5 flex flex-col gap-4">
           <section className="rounded-md bg-surface-container-low border border-primary/35 p-4 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Sparkles
-                  className="h-4 w-4 text-primary shrink-0"
-                  aria-hidden="true"
-                />
+              <div className="flex items-center gap-2.5">
+                <JarvisAvatar size={28} />
                 <h2 className="font-title text-[15px] font-semibold text-on-surface">
                   Sugestões do JARVIS
                 </h2>

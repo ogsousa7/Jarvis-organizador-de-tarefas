@@ -63,17 +63,17 @@ export default function FocusPage() {
         <div className="relative flex flex-col items-center justify-center shrink-0">
           <div className="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full overflow-hidden border border-primary/45 bg-surface-container-lowest flex items-center justify-center">
             <Image
-              src="/images/jarvis-empty-core.jpg"
-              alt="Núcleo tático do modo Foco Pomodoro de 30 minutos do JARVIS"
+              src="/images/jarvis-avatar-face.jpg"
+              alt="Rosto holográfico do JARVIS no núcleo do modo Foco Pomodoro de 30 minutos"
               width={1024}
               height={1024}
-              sizes="(max-width: 640px) 208px, 240px"
+              sizes="240px"
               priority
-              className="absolute inset-0 h-full w-full object-cover opacity-55"
+              className="absolute inset-0 h-full w-full object-cover object-center opacity-50 scale-105"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-surface-container-lowest/55"
+              className="absolute inset-0 bg-surface-container-lowest/60"
             />
             <div className="relative z-10 flex flex-col items-center gap-1 text-center">
               <span className="font-mono text-xs uppercase tracking-wider text-primary">

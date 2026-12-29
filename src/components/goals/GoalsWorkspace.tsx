@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import {
@@ -269,8 +270,22 @@ export function GoalsWorkspace({ initialGoals }: GoalsWorkspaceProps) {
         >
           {/* Featured Primary Goal (2 columns wide on desktop) */}
           {featuredGoal ? (
-            <article className="lg:col-span-2 h-full rounded-md bg-surface-container border border-primary/40 p-5 sm:p-6 flex flex-col justify-between gap-5">
-              <div className="flex flex-col sm:flex-row items-start justify-between gap-5">
+            <article className="relative overflow-hidden lg:col-span-2 h-full rounded-md bg-surface-container border border-primary/40 p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <Image
+                src="/images/jarvis-hero-face-hud.jpg"
+                alt=""
+                aria-hidden="true"
+                width={1344}
+                height={756}
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[right_22%] opacity-25"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-surface-container via-surface-container/90 via-60% to-surface-container/45"
+              />
+
+              <div className="relative z-10 flex flex-col sm:flex-row items-start justify-between gap-5">
                 <div className="flex flex-col gap-3 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs text-primary bg-primary/15 border border-primary/30 px-2.5 py-0.5 rounded-sm">
@@ -309,8 +324,8 @@ export function GoalsWorkspace({ initialGoals }: GoalsWorkspaceProps) {
               </div>
 
               {/* Progress Telemetry Strip + Footer */}
-              <div className="flex flex-col gap-3">
-                <div className="rounded-sm bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="relative z-10 flex flex-col gap-3">
+                <div className="rounded-sm bg-surface-container-lowest/90 border border-outline-variant px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
                   <span className="font-mono text-xs text-on-surface-variant tabular-nums">
                     Cartões concluídos: {featuredGoal.progress.doneCards}/
                     {featuredGoal.progress.totalCards}

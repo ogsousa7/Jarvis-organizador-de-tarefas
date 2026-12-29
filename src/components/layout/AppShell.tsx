@@ -12,7 +12,7 @@ import {
   Timer,
   X,
 } from "lucide-react";
-import { JarvisCoreIcon } from "@/components/layout/JarvisCoreIcon";
+import { JarvisAvatar } from "@/components/layout/JarvisAvatar";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -52,7 +52,7 @@ function SidebarContent({
           onClick={onNavigate}
           className="flex items-center gap-3 px-2 pt-1 rounded-sm group"
         >
-          <JarvisCoreIcon size={36} active />
+          <JarvisAvatar size={40} />
           <div className="flex flex-col">
             <span className="font-headline text-lg font-semibold text-on-surface leading-none tracking-tight">
               JARVIS
@@ -139,7 +139,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile / Tablet Top Bar */}
       <header className="lg:hidden sticky top-0 z-30 h-14 bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
-          <JarvisCoreIcon size={28} active />
+          <JarvisAvatar size={32} />
           <div className="flex items-baseline gap-2">
             <span className="font-headline text-base font-semibold text-on-surface leading-none">
               JARVIS

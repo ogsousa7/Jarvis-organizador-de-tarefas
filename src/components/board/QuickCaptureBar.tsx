@@ -16,7 +16,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { JarvisCoreIcon } from "@/components/layout/JarvisCoreIcon";
+import { JarvisAvatar } from "@/components/layout/JarvisAvatar";
 import { VoiceWaveform } from "@/components/board/VoiceWaveform";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
@@ -281,14 +281,10 @@ export function QuickCaptureBar({
             : "border-primary/45 focus-within:border-primary",
         )}
       >
-        {/* Top Row (Mobile) / Left+Center (Desktop): Core Badge + Full-width Input */}
+        {/* Top Row (Mobile) / Left+Center (Desktop): JARVIS Avatar + Full-width Input */}
         <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
           <div className="flex items-center gap-2.5 shrink-0">
-            <JarvisCoreIcon
-              size={30}
-              active={isListening}
-              className="sm:w-[34px] sm:h-[34px]"
-            />
+            <JarvisAvatar size={36} active={isListening} />
             <div className="hidden sm:flex flex-col">
               <span className="font-mono text-xs font-medium text-primary leading-tight">
                 Captura rápida
