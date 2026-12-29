@@ -14,7 +14,10 @@ description: Roteiro de code review para entregas do JARVIS (bugs, segurança, a
 2. **Segurança**: entrada validada com Zod no servidor? Segredos fora do código? Nada de dados sensíveis em logs/respostas? Chamadas de IA só no servidor?
 3. **Arquitetura**: regra de negócio em `features/`, não em componente/rota? Respeita a estrutura do `AGENTS.md`? Server vs Client Components bem escolhidos?
 4. **Tipos**: sem `any`, sem `as` desnecessário, tipos derivados dos schemas.
-5. **Testes**: cobrem caminho feliz e erros? Testam comportamento, não detalhes internos?
+5. **Testes (Modo Caça-Teste — Anti-Falsos Positivos)**:
+   - Verifique se os testes cobrem caminho feliz, erros e casos extremos.
+   - **Caçe testes falsos positivos ou inúteis**: sinalize como problema qualquer teste que sempre passa por assert vazio/fraco (`expect(result).toBeDefined()` sem validar valor), mock que substitui a própria lógica testada, teste que não exercita o comportamento real do usuário ou que ignora erro silenciosamente.
+   - Confirme que os testes falhariam de verdade se a regra de negócio fosse quebrada.
 6. **Legibilidade**: nomes claros, funções pequenas, sem código morto ou duplicado.
 7. **UI** (se houver): segue `design/DESIGN.md`, estados vazios/erro, acessibilidade.
 
