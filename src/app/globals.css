@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --jarvis-primary: #8ed5ff;
+  --jarvis-on-primary: #00354a;
+  --jarvis-primary-container: #38bdf8;
+  --jarvis-on-primary-container: #004965;
+  --jarvis-secondary: #ffb95f;
+  --jarvis-on-secondary: #472a00;
+  --jarvis-secondary-container: #ee9800;
+  --jarvis-on-secondary-container: #5b3800;
+  --jarvis-tertiary: #ffc176;
+  --jarvis-on-tertiary: #472a00;
+  --jarvis-tertiary-container: #f1a02b;
+  --jarvis-on-tertiary-container: #613b00;
+  --jarvis-error: #ffb4ab;
+  --jarvis-on-error: #690005;
+  --jarvis-error-container: #93000a;
+  --jarvis-on-error-container: #ffdad6;
+  --jarvis-background: #0e141a;
+  --jarvis-on-background: #dde3ec;
+  --jarvis-surface: #0e141a;
+  --jarvis-surface-dim: #0e141a;
+  --jarvis-surface-bright: #343a41;
+  --jarvis-surface-container-lowest: #090f15;
+  --jarvis-surface-container-low: #161c22;
+  --jarvis-surface-container: #1a2027;
+  --jarvis-surface-container-high: #252b31;
+  --jarvis-surface-container-highest: #2f353c;
+  --jarvis-on-surface: #dde3ec;
+  --jarvis-surface-variant: #3e484f;
+  --jarvis-on-surface-variant: #bdc8d1;
+  --jarvis-outline: #87929a;
+  --jarvis-outline-variant: #3e484f;
+  --jarvis-inverse-surface: #dde3ec;
+  --jarvis-inverse-on-surface: #2b3138;
+  --jarvis-inverse-primary: #00668a;
+  --jarvis-shadow: #000000;
+  --jarvis-scrim: #000000;
+  --jarvis-success: #4edea3;
+  --jarvis-on-success: #003824;
+  --jarvis-success-container: #005236;
+  --jarvis-on-success-container: #6ffbbe;
+  --jarvis-warning: #ffb95f;
+  --jarvis-on-warning: #472a00;
+  --jarvis-warning-container: #653e00;
+  --jarvis-on-warning-container: #ffddb8;
+  --jarvis-danger: #ffb3ad;
+  --jarvis-on-danger: #68000a;
+  --jarvis-danger-container: #930013;
+  --jarvis-on-danger-container: #ffdad7;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--jarvis-primary);
+  --color-on-primary: var(--jarvis-on-primary);
+  --color-primary-container: var(--jarvis-primary-container);
+  --color-on-primary-container: var(--jarvis-on-primary-container);
+  --color-secondary: var(--jarvis-secondary);
+  --color-on-secondary: var(--jarvis-on-secondary);
+  --color-secondary-container: var(--jarvis-secondary-container);
+  --color-on-secondary-container: var(--jarvis-on-secondary-container);
+  --color-tertiary: var(--jarvis-tertiary);
+  --color-on-tertiary: var(--jarvis-on-tertiary);
+  --color-tertiary-container: var(--jarvis-tertiary-container);
+  --color-on-tertiary-container: var(--jarvis-on-tertiary-container);
+  --color-error: var(--jarvis-error);
+  --color-on-error: var(--jarvis-on-error);
+  --color-error-container: var(--jarvis-error-container);
+  --color-on-error-container: var(--jarvis-on-error-container);
+  --color-background: var(--jarvis-background);
+  --color-on-background: var(--jarvis-on-background);
+  --color-surface: var(--jarvis-surface);
+  --color-surface-dim: var(--jarvis-surface-dim);
+  --color-surface-bright: var(--jarvis-surface-bright);
+  --color-surface-container-lowest: var(--jarvis-surface-container-lowest);
+  --color-surface-container-low: var(--jarvis-surface-container-low);
+  --color-surface-container: var(--jarvis-surface-container);
+  --color-surface-container-high: var(--jarvis-surface-container-high);
+  --color-surface-container-highest: var(--jarvis-surface-container-highest);
+  --color-on-surface: var(--jarvis-on-surface);
+  --color-surface-variant: var(--jarvis-surface-variant);
+  --color-on-surface-variant: var(--jarvis-on-surface-variant);
+  --color-outline: var(--jarvis-outline);
+  --color-outline-variant: var(--jarvis-outline-variant);
+  --color-inverse-surface: var(--jarvis-inverse-surface);
+  --color-inverse-on-surface: var(--jarvis-inverse-on-surface);
+  --color-inverse-primary: var(--jarvis-inverse-primary);
+  --color-shadow: var(--jarvis-shadow);
+  --color-scrim: var(--jarvis-scrim);
+  --color-success: var(--jarvis-success);
+  --color-on-success: var(--jarvis-on-success);
+  --color-success-container: var(--jarvis-success-container);
+  --color-on-success-container: var(--jarvis-on-success-container);
+  --color-warning: var(--jarvis-warning);
+  --color-on-warning: var(--jarvis-on-warning);
+  --color-warning-container: var(--jarvis-warning-container);
+  --color-on-warning-container: var(--jarvis-on-warning-container);
+  --color-danger: var(--jarvis-danger);
+  --color-on-danger: var(--jarvis-on-danger);
+  --color-danger-container: var(--jarvis-danger-container);
+  --color-on-danger-container: var(--jarvis-on-danger-container);
+
+  --font-headline: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-geist-sans), "Geist", sans-serif;
+  --font-body: var(--font-geist-sans), "Geist", sans-serif;
+  --font-label: var(--font-geist-sans), "Geist", sans-serif;
+  --font-title: var(--font-geist-sans), "Geist", sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--jarvis-background);
+    color: var(--jarvis-on-background);
+  }
+
+  body {
+    background-color: var(--jarvis-background);
+    color: var(--jarvis-on-background);
+    font-family: var(--font-geist-sans), "Geist", sans-serif;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--jarvis-primary);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.hud-dot-grid {
+  background-image:
+    radial-gradient(rgba(142, 213, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(142, 213, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 213, 255, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--jarvis-surface-container-lowest);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--jarvis-surface-container-high);
+  border-radius: 4px;
+  border: 1px solid var(--jarvis-outline-variant);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--jarvis-surface-container-highest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
