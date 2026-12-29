@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — JARVIS Telemetry HUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12 border-b border-outline-variant pb-6">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Input Field</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Campos de entrada para captura rápida de ideias, busca no Quadro e edição de propriedades no modal.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">text</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Campo de texto padrão para formulários e edição de título no Detalhe do Cartão.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-80">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Título do cartão</span>
+        <input
+          type="text"
+          placeholder="Digite o título da tarefa"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        >
+        <span id="input-field-text-1-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Pressione Enter para salvar</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">with-icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Campo de busca com ícone condutor para filtrar cartões por palavra-chave.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-80">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Buscar cartões</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-outline text-headline-sm absolute left-3 pointer-events-none">search</span>
+          <input
+            type="search"
+            placeholder="Buscar ideias, tags ou metas…"
+            class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant pl-10 pr-3 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          >
+        </div>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

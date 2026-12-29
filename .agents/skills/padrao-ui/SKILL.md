@@ -6,8 +6,9 @@ description: Padrões para criar telas e componentes React do JARVIS (Next.js + 
 # Padrão de UI
 
 ## Fonte da verdade visual
-1. `design/DESIGN.md`: cores, tipografia, espaçamentos, componentes (gerado no Stitch).
-2. `design/screens/`: HTML/imagens de referência das telas.
+1. Leia também a skill `design-pro-anti-slop` (`.agents/skills/design-pro-anti-slop/SKILL.md`) para evitar visual genérico de IA e aplicar direção de arte, assets visuais e animações intencionais.
+2. `design/DESIGN.md`: cores, tipografia, espaçamentos, componentes (gerado no Stitch).
+3. `design/screens/`: HTML/imagens de referência das telas.
 Se algo não estiver no design, escolha a opção mais consistente com ele e **avise no resumo**.
 
 ## Regras

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — JARVIS Telemetry HUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12 border-b border-outline-variant pb-6">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Button</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Botões de ação táticos para comandos de IA, captura de voz, criação de objetivos e controles de modal no JARVIS.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">primary</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Ação principal da superfície, como "Organizar com IA" ou "Novo objetivo".
+    </p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="flex flex-col items-start gap-2">
+        <span class="text-label-sm text-outline font-mono">Default</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 rounded-sm bg-primary-container text-on-primary-container px-4 py-2 font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span data-design-text-token="label-lg">Organizar com IA</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-2">
+        <span class="text-label-sm text-outline font-mono">Secondary</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-4 py-2 font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-2">
+        <span class="text-label-sm text-outline font-mono">Disabled</span>
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center gap-2 rounded-sm bg-surface-container-high text-outline border border-outline-variant px-4 py-2 font-label text-label-lg opacity-50 cursor-not-allowed"
+        >
+          <span data-design-text-token="label-lg">Organizar com IA</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Botões compactos apenas com ícone para captura de voz, fechamento de modal e ações rápidas.
+    </p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="flex flex-col items-start gap-2">
+        <span class="text-label-sm text-outline font-mono">Default</span>
+        <!-- COMPONENT: button-icon -->
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Fechar janela"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span class="material-symbols-outlined text-headline-sm">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-2">
+        <span class="text-label-sm text-outline font-mono">Active (Listening)</span>
+        <!-- COMPONENT: button-icon-listening -->
+        <button
+          data-component-id="button-icon-listening"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Ouvindo comando de voz"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container ring-4 ring-primary/30 hover:bg-primary transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-headline-sm">mic</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">with-icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-6">
+      Botão de ação com ícone condutor à esquerda para reforçar o comando.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 rounded-sm bg-primary-container text-on-primary-container px-4 py-2 font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">Organizar com IA</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

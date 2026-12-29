@@ -70,6 +70,8 @@ tests/                   # e2e (Playwright)
 5. Resumo didático para o Elias
 
 ## Skills do projeto (`.agents/skills/`)
+- `design-pro-anti-slop`: direção de arte, anti-"manias de IA", riqueza visual e animações intencionais
+- `arquitetura-software`: arquitetura em camadas, performance Next.js App Router e portabilidade de dados
 - `criar-endpoint-api`: como criar rotas de API (Zod + Prisma + testes)
 - `padrao-ui`: como criar telas/componentes seguindo o design
 - `checklist-qa`: como testar uma funcionalidade ponta a ponta

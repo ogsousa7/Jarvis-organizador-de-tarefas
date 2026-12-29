@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objetivos — JARVIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Shared Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-gutter-sm pt-gutter-xs">
+          <div class="w-9 h-9 rounded-full border-2 border-primary flex items-center justify-center bg-primary/10 shrink-0" aria-hidden="true">
+            <div class="w-4 h-4 rounded-full border border-primary bg-primary-container"></div>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-none">JARVIS</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Organizador</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegação principal" class="flex flex-col gap-gutter-xs">
+          <a href="../quadro/Quadro.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Quadro</span>
+          </a>
+          <a href="../objetivos/Objetivos.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-primary/15 text-primary border border-primary/40">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Objetivos</span>
+          </a>
+          <a href="../painel/Painel.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Painel</span>
+          </a>
+          <a href="#foco" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Foco</span>
+          </a>
+          <a href="#configuracoes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Configurações</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant flex items-center gap-gutter-md px-gutter-xs">
+        <div class="w-9 h-9 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">EL</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elias</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">HUD Ativo</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 flex flex-col gap-gutter-xl p-page-margin">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Objetivos</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Metas conectadas aos seus cartões e tarefas diárias.</p>
+        </div>
+
+        <button
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 rounded-sm bg-primary-container text-on-primary-container px-4 py-2 font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Novo objetivo</span>
+        </button>
+      </header>
+
+      <!-- Telemetry Summary Strip -->
+      <section aria-label="Resumo de objetivos" class="grid grid-cols-3 gap-gutter-lg items-stretch">
+        <div class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Objetivos em andamento</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">6</span>
+          </div>
+          <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">flag</span>
+        </div>
+
+        <div class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Progresso médio</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">52%</span>
+          </div>
+          <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">trending_up</span>
+        </div>
+
+        <div class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Cartões vinculados</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">35</span>
+          </div>
+          <span class="material-symbols-outlined text-secondary text-headline-lg" aria-hidden="true">link</span>
+        </div>
+      </section>
+
+      <!-- Asymmetric Goals Grid -->
+      <section aria-label="Grade de objetivos" class="grid grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- Featured Goal 1 (2 columns wide): Postar 30 vídeos em 60 dias -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-2 h-full rounded-md bg-surface-container border border-primary/40 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex items-start justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md flex-1">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-primary/15 border border-primary/30 px-2.5 py-0.5 rounded-sm">Objetivo prioritário</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Conteúdo/Vídeo</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">• Prazo: 28/02</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Postar 30 vídeos em 60 dias</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Consistência diária no TikTok, Reels e YouTube Shorts sobre ferramentas de IA para atrair tráfego orgânico qualificado.</p>
+            </div>
+
+            <!-- Precision Telemetry Ring SVG (40%) -->
+            <div class="flex flex-col items-center gap-1 shrink-0">
+              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                <circle cx="44" cy="44" r="36" stroke="#252B31" stroke-width="6"/>
+                <circle cx="44" cy="44" r="41" stroke="#3E484F" stroke-width="1" stroke-dasharray="2 4"/>
+                <circle cx="44" cy="44" r="36" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="135.7" transform="rotate(-90 44 44)"/>
+                <text x="44" y="42" text-anchor="middle" fill="#DDE3EC" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">40%</text>
+                <text x="44" y="56" text-anchor="middle" fill="#8ED5FF" font-family="Geist Mono, monospace" font-size="10">12/30</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bespoke Cadence Sparkline + Footer -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Cadência de publicação (últimas 6 semanas)</span>
+              <svg width="180" height="24" viewBox="0 0 180 24" fill="none" aria-hidden="true">
+                <polyline points="4,18 32,14 60,16 88,9 116,11 144,5 176,4" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="176" cy="4" r="3" fill="#8ED5FF"/>
+              </svg>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">12 cartões • 18/45 tarefas</span>
+              <a href="../quadro/Quadro.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Ver cartões</a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Goal 2: Lançar primeiro produto low ticket -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary/50 transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Produto Digital</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Lançar primeiro produto low ticket</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">Prazo: 15/01</span>
+            </div>
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" class="shrink-0">
+              <circle cx="32" cy="32" r="25" stroke="#252B31" stroke-width="5"/>
+              <circle cx="32" cy="32" r="30" stroke="#3E484F" stroke-width="1" stroke-dasharray="2 3"/>
+              <circle cx="32" cy="32" r="25" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="55" transform="rotate(-90 32 32)"/>
+              <text x="32" y="36" text-anchor="middle" fill="#DDE3EC" font-family="Geist Mono, monospace" font-size="12" font-weight="500">65%</text>
+            </svg>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Finalizar ebook de automação com IA, página de vendas e checkout ativo.</p>
+          <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8 cartões • 13/20 tarefas</span>
+            <a href="../quadro/Quadro.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Ver cartões</a>
+          </footer>
+        </article>
+
+        <!-- Goal 3: Concluir Aula 002 de Python -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary/50 transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Estudos</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Concluir Aula 002 de Python</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">Prazo: 05/01</span>
+            </div>
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" class="shrink-0">
+              <circle cx="32" cy="32" r="25" stroke="#252B31" stroke-width="5"/>
+              <circle cx="32" cy="32" r="30" stroke="#3E484F" stroke-width="1" stroke-dasharray="2 3"/>
+              <circle cx="32" cy="32" r="25" stroke="#4EDEA3" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="39.3" transform="rotate(-90 32 32)"/>
+              <text x="32" y="36" text-anchor="middle" fill="#DDE3EC" font-family="Geist Mono, monospace" font-size="12" font-weight="500">75%</text>
+            </svg>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dominar deque, filas e listas encadeadas com resolução prática de exercícios.</p>
+          <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 cartões • 6/8 tarefas</span>
+            <a href="../quadro/Quadro.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Ver cartões</a>
+          </footer>
+        </article>
+
+        <!-- Goal 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary/50 transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Negócio</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Atingir 1.000 seguidores no TikTok</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Prazo: 30/01</span>
+            </div>
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" class="shrink-0">
+              <circle cx="32" cy="32" r="25" stroke="#252B31" stroke-width="5"/>
+              <circle cx="32" cy="32" r="30" stroke="#3E484F" stroke-width="1" stroke-dasharray="2 3"/>
+              <circle cx="32" cy="32" r="25" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="75.4" transform="rotate(-90 32 32)"/>
+              <text x="32" y="36" text-anchor="middle" fill="#DDE3EC" font-family="Geist Mono, monospace" font-size="12" font-weight="500">52%</text>
+            </svg>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Construir audiência orgânica qualificada para liberar link direto na bio.</p>
+          <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6 cartões • 11/21 tarefas</span>
+            <a href="../quadro/Quadro.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Ver cartões</a>
+          </footer>
+        </article>
+
+        <!-- Goal 5 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary/50 transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Negócio</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Automatizar funil de boas-vindas</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Prazo: 10/02</span>
+            </div>
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" class="shrink-0">
+              <circle cx="32" cy="32" r="25" stroke="#252B31" stroke-width="5"/>
+              <circle cx="32" cy="32" r="30" stroke="#3E484F" stroke-width="1" stroke-dasharray="2 3"/>
+              <circle cx="32" cy="32" r="25" stroke="#FFB95F" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="110" transform="rotate(-90 32 32)"/>
+              <text x="32" y="36" text-anchor="middle" fill="#DDE3EC" font-family="Geist Mono, monospace" font-size="12" font-weight="500">30%</text>
+            </svg>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Conectar comentários do Instagram ao envio automático de isca digital.</p>
+          <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 cartões • 3/10 tarefas</span>
+            <a href="../quadro/Quadro.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Ver cartões</a>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>

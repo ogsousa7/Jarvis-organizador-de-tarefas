@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel — JARVIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Shared Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-gutter-sm pt-gutter-xs">
+          <div class="w-9 h-9 rounded-full border-2 border-primary flex items-center justify-center bg-primary/10 shrink-0" aria-hidden="true">
+            <div class="w-4 h-4 rounded-full border border-primary bg-primary-container"></div>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-none">JARVIS</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Organizador</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegação principal" class="flex flex-col gap-gutter-xs">
+          <a href="../quadro/Quadro.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Quadro</span>
+          </a>
+          <a href="../objetivos/Objetivos.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Objetivos</span>
+          </a>
+          <a href="../painel/Painel.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-primary/15 text-primary border border-primary/40">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Painel</span>
+          </a>
+          <a href="#foco" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Foco</span>
+          </a>
+          <a href="#configuracoes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Configurações</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant flex items-center gap-gutter-md px-gutter-xs">
+        <div class="w-9 h-9 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">EL</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elias</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">HUD Ativo</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 flex flex-col gap-gutter-xl p-page-margin">
+
+      <!-- Greeting Hero Banner with Arc-Reactor Telemetry SVG -->
+      <header class="rounded-lg bg-surface-container border border-primary/40 px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-primary-container" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Resumo tático • Seg, 28 Dez</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Boa noite, Elias. Você tem 3 tarefas prioritárias hoje.</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Foco principal: roteiro do vídeo de 5 ferramentas de IA e revisão do ebook low ticket.</p>
+        </div>
+
+        <!-- Bespoke Geometric SVG Arc-Reactor Telemetry -->
+        <svg width="160" height="104" viewBox="0 0 160 104" fill="none" aria-hidden="true" class="shrink-0">
+          <circle cx="104" cy="52" r="44" stroke="#3E484F" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="104" cy="52" r="34" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+          <circle cx="104" cy="52" r="24" stroke="#8ED5FF" stroke-width="2" stroke-dasharray="38 14"/>
+          <circle cx="104" cy="52" r="10" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8" stroke-width="1.5"/>
+          <circle cx="104" cy="52" r="4" fill="#8ED5FF"/>
+          <line x1="16" y1="52" x2="60" y2="52" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+          <circle cx="72" cy="30" r="3" fill="#FFB95F"/>
+          <circle cx="136" cy="40" r="3" fill="#4EDEA3"/>
+          <circle cx="122" cy="82" r="3" fill="#38BDF8"/>
+        </svg>
+      </header>
+
+      <!-- Asymmetric KPI Tiles Row (Featured Weekly Metric) -->
+      <section aria-label="Indicadores principais" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-4 h-full rounded-md bg-surface-container border border-primary/40 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-primary">Tarefas concluídas na semana</h2>
+            <span class="material-symbols-outlined text-success text-headline-sm" aria-hidden="true">check_circle</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-baseline gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">24</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">82% da meta</span>
+            </div>
+            <svg width="72" height="24" viewBox="0 0 72 24" fill="none" aria-hidden="true">
+              <polyline points="2,20 14,15 26,18 38,6 50,10 62,14 70,9" stroke="#4EDEA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-3 h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Ideias capturadas</h2>
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">lightbulb</span>
+          </header>
+          <div class="flex items-center justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">18</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">+6 sem.</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-3 h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Objetivos ativos</h2>
+            <span class="material-symbols-outlined text-warning text-headline-sm" aria-hidden="true">flag</span>
+          </header>
+          <div class="flex items-center justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">6</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">2 próximos</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-2 h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Foco</h2>
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">timer</span>
+          </header>
+          <div class="flex items-center justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">11</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5h 30m</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Charts Row -->
+      <section aria-label="Gráficos de produtividade" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Bar Chart: Tarefas concluídas por dia (with Data Callout) -->
+        <article class="col-span-7 h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tarefas concluídas por dia</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Últimos 7 dias • Média de 3,4 tarefas/dia</p>
+            </div>
+            <div class="rounded-sm bg-surface-container-lowest border border-primary/40 px-3 py-1 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary-container" aria-hidden="true"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Pico: Qui (6 tarefas)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-gutter-md items-end h-44 pt-gutter-lg border-b border-outline-variant pb-gutter-sm">
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3</span>
+              <div class="w-full max-w-10 h-16 rounded-t-sm bg-primary/30 border border-primary/40"></div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">Seg</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5</span>
+              <div class="w-full max-w-10 h-28 rounded-t-sm bg-primary/50 border border-primary/60"></div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">Ter</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2</span>
+              <div class="w-full max-w-10 h-12 rounded-t-sm bg-primary/30 border border-primary/40"></div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">Qua</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-primary/15 border border-primary/40 px-1.5 rounded-sm tabular-nums">6</span>
+              <div class="w-full max-w-10 h-32 rounded-t-sm bg-primary-container"></div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Qui</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4</span>
+              <div class="w-full max-w-10 h-24 rounded-t-sm bg-primary/50 border border-primary/60"></div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">Sex</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1</span>
+              <div class="w-full max-w-10 h-8 rounded-t-sm bg-primary/20 border border-primary/30"></div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">Sáb</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3</span>
+              <div class="w-full max-w-10 h-16 rounded-t-sm bg-primary/40 border border-primary/50"></div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">Dom</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Category Distribution: Cartões por categoria (with Donut SVG) -->
+        <article class="col-span-5 h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cartões por categoria</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">29 total</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-lg">
+            <!-- Inline SVG Donut Breakdown -->
+            <svg width="108" height="108" viewBox="0 0 108 108" fill="none" aria-hidden="true" class="shrink-0">
+              <circle cx="54" cy="54" r="40" stroke="#252B31" stroke-width="12"/>
+              <circle cx="54" cy="54" r="40" stroke="#38BDF8" stroke-width="12" stroke-dasharray="95.5 251.3" transform="rotate(-90 54 54)"/>
+              <circle cx="54" cy="54" r="40" stroke="#8ED5FF" stroke-width="12" stroke-dasharray="60.3 251.3" stroke-dashoffset="-95.5" transform="rotate(-90 54 54)"/>
+              <circle cx="54" cy="54" r="40" stroke="#4EDEA3" stroke-width="12" stroke-dasharray="42.7 251.3" stroke-dashoffset="-155.8" transform="rotate(-90 54 54)"/>
+              <circle cx="54" cy="54" r="40" stroke="#FFB95F" stroke-width="12" stroke-dasharray="35.2 251.3" stroke-dashoffset="-198.5" transform="rotate(-90 54 54)"/>
+              <text x="54" y="52" text-anchor="middle" fill="#DDE3EC" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">29</text>
+              <text x="54" y="66" text-anchor="middle" fill="#87929A" font-family="Geist Mono, monospace" font-size="10">cartões</text>
+            </svg>
+
+            <div class="flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-primary-container" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Conteúdo/Vídeo</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">11 (38%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Produto Digital</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">7 (24%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Estudos</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">5 (17%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Negócio</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">4 (14%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Pessoal</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2 (7%)</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Stale Ideas List: Ideias paradas há mais de 7 dias -->
+      <section aria-label="Ideias paradas há mais de 7 dias" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-warning text-headline-sm" aria-hidden="true">schedule</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ideias paradas há mais de 7 dias</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning bg-warning/10 border border-warning/30 px-2.5 py-0.5 rounded-sm tabular-nums">3 pendentes</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm shrink-0">Produto Digital</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pack de prompts para atendimento médico</span>
+            </div>
+            <div class="flex items-center gap-gutter-lg shrink-0">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">parada há 9 dias</span>
+              <a href="../detalhe-do-cartao/DetalheDoCartao.html" class="inline-flex items-center gap-1 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-3 py-1 font-label text-label-md hover:border-primary/50 hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Revisar</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm shrink-0">Conteúdo/Vídeo</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Comparativo: Claude vs GPT para roteiros curtos</span>
+            </div>
+            <div class="flex items-center gap-gutter-lg shrink-0">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">parada há 11 dias</span>
+              <a href="../detalhe-do-cartao/DetalheDoCartao.html" class="inline-flex items-center gap-1 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-3 py-1 font-label text-label-md hover:border-primary/50 hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Revisar</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm shrink-0">Negócio</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Parceria com micro-influenciadores de tecnologia</span>
+            </div>
+            <div class="flex items-center gap-gutter-lg shrink-0">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-danger tabular-nums">parada há 14 dias</span>
+              <a href="../detalhe-do-cartao/DetalheDoCartao.html" class="inline-flex items-center gap-1 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-3 py-1 font-label text-label-md hover:border-primary/50 hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Revisar</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

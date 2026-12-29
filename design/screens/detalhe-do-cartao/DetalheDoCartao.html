@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhe do Cartão — JARVIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="relative min-h-screen flex bg-surface">
+
+    <!-- Background Shell (Quadro dimmed behind modal) -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg opacity-45" aria-hidden="true">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-gutter-sm pt-gutter-xs">
+          <div class="w-9 h-9 rounded-full border-2 border-primary flex items-center justify-center bg-primary/10 shrink-0">
+            <div class="w-4 h-4 rounded-full border border-primary bg-primary-container"></div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-none">JARVIS</span>
+            <span class="font-mono text-mono-sm text-primary">Organizador</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-primary/15 text-primary border border-primary/40">
+            <span class="material-symbols-outlined text-headline-sm">view_kanban</span>
+            <span class="font-label text-label-lg">Quadro</span>
+          </div>
+          <div class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-headline-sm">flag</span>
+            <span class="font-label text-label-lg">Objetivos</span>
+          </div>
+          <div class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-headline-sm">analytics</span>
+            <span class="font-label text-label-lg">Painel</span>
+          </div>
+          <div class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-headline-sm">timer</span>
+            <span class="font-label text-label-lg">Foco</span>
+          </div>
+          <div class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-headline-sm">settings</span>
+            <span class="font-label text-label-lg">Configurações</span>
+          </div>
+        </div>
+      </div>
+      <div class="pt-gutter-lg border-t border-outline-variant flex items-center gap-gutter-md px-gutter-xs">
+        <div class="w-9 h-9 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center">
+          <span class="font-mono text-mono-md text-primary">EL</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-on-surface">Elias</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">HUD Ativo</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Background Board Preview -->
+    <div class="flex-1 min-w-0 p-page-margin opacity-30 pointer-events-none flex flex-col gap-gutter-lg" aria-hidden="true">
+      <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant"></div>
+      <div class="grid grid-cols-4 gap-gutter-lg flex-1">
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md"></div>
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md"></div>
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md"></div>
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md"></div>
+      </div>
+    </div>
+
+    <!-- Modal Scrim & Dialog -->
+    <div class="fixed inset-0 z-40 bg-scrim/75 flex items-center justify-center p-gutter-xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-card-title" class="w-full max-w-5xl rounded-lg bg-surface-container border border-outline-variant flex flex-col overflow-hidden">
+
+        <!-- Modal Header -->
+        <header class="flex items-center justify-between gap-gutter-lg px-gutter-xl py-gutter-lg border-b border-outline-variant bg-surface-container-low">
+          <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+            <span class="material-symbols-outlined text-primary text-headline-md shrink-0" aria-hidden="true">edit_note</span>
+            <input
+              id="modal-card-title"
+              type="text"
+              value="Ebook low ticket sobre automação com IA"
+              aria-label="Título do cartão"
+              class="w-full bg-transparent border-0 p-0 font-headline text-headline-md text-on-surface focus:ring-0 focus:outline-none"
+            >
+          </div>
+          <button
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Fechar detalhes do cartão"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface transition-colors duration-state-change shrink-0"
+          >
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Modal Body -->
+        <div class="grid grid-cols-12 gap-gutter-xl p-gutter-xl">
+
+          <!-- Left Column: Editable Properties & Checklist -->
+          <div class="col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Description -->
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Descrição</span>
+              <textarea
+                rows="3"
+                class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              >Guia prático de R$ 27,00 com 15 fluxos prontos de automação com IA para pequenos negócios brasileiros (atendimento no WhatsApp, criação de posts e planilhas).</textarea>
+            </label>
+
+            <!-- 4 Metadata Selectors -->
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Categoria</span>
+                <select class="rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option selected>Produto Digital</option>
+                  <option>Conteúdo/Vídeo</option>
+                  <option>Estudos</option>
+                  <option>Negócio</option>
+                  <option>Pessoal</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Status</span>
+                <select class="rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>Ideia</option>
+                  <option selected>Validando</option>
+                  <option>Em execução</option>
+                  <option>Concluído</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Prioridade</span>
+                <select class="rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option selected>Alta</option>
+                  <option>Média</option>
+                  <option>Baixa</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Objetivo vinculado</span>
+                <select class="rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option selected>Lançar primeiro produto low ticket</option>
+                  <option>Postar 30 vídeos em 60 dias</option>
+                  <option>Concluir Aula 002 de Python</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Tags -->
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Tags</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-2.5 py-1 font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">#low-ticket</span>
+                  <button type="button" aria-label="Remover tag #low-ticket" class="text-outline hover:text-on-surface inline-flex items-center">
+                    <span class="material-symbols-outlined text-label-md">close</span>
+                  </button>
+                </span>
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-2.5 py-1 font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">#automacao-ia</span>
+                  <button type="button" aria-label="Remover tag #automacao-ia" class="text-outline hover:text-on-surface inline-flex items-center">
+                    <span class="material-symbols-outlined text-label-md">close</span>
+                  </button>
+                </span>
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-2.5 py-1 font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">#infoproduto</span>
+                  <button type="button" aria-label="Remover tag #infoproduto" class="text-outline hover:text-on-surface inline-flex items-center">
+                    <span class="material-symbols-outlined text-label-md">close</span>
+                  </button>
+                </span>
+                <button type="button" class="inline-flex items-center gap-1 rounded-sm bg-surface-container-lowest text-primary border border-outline-variant px-2.5 py-1 font-label text-label-md hover:border-primary/50">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-md">Adicionar tag</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Checklist: Próximos passos -->
+            <section aria-label="Próximos passos" class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Próximos passos</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">2/5 concluídos (40%)</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden mb-1">
+                <div class="h-full w-2/5 rounded-full bg-primary-container"></div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant cursor-pointer">
+                  <input type="checkbox" checked class="rounded-sm bg-surface-container border-outline text-primary-container focus:ring-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-outline line-through">Definir dor principal de pequenos negócios locais</span>
+                </label>
+                <label class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant cursor-pointer">
+                  <input type="checkbox" checked class="rounded-sm bg-surface-container border-outline text-primary-container focus:ring-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-outline line-through">Estruturar 5 capítulos práticos com prompts</span>
+                </label>
+                <label class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant cursor-pointer hover:border-primary/40">
+                  <input type="checkbox" class="rounded-sm bg-surface-container border-outline text-primary-container focus:ring-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Diagramar PDF e capa no Figma</span>
+                </label>
+                <label class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant cursor-pointer hover:border-primary/40">
+                  <input type="checkbox" class="rounded-sm bg-surface-container border-outline text-primary-container focus:ring-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Configurar checkout de R$ 27,00</span>
+                </label>
+                <label class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant cursor-pointer hover:border-primary/40">
+                  <input type="checkbox" class="rounded-sm bg-surface-container border-outline text-primary-container focus:ring-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Gravar vídeo de 30s para tráfego orgânico</span>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Sugestões do JARVIS + Idea Score -->
+          <aside class="col-span-5 flex flex-col gap-gutter-lg">
+            <section class="rounded-md bg-surface-container-low border border-primary/40 p-gutter-lg flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">auto_awesome</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sugestões do JARVIS</h2>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-sm">Análise IA</span>
+              </div>
+
+              <!-- Tactical Radar SVG + Segmented Precision Gauges -->
+              <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center gap-gutter-lg">
+                <!-- Mini Radar SVG (Esforço, Custo, Potencial) -->
+                <svg width="112" height="104" viewBox="0 0 112 104" fill="none" aria-hidden="true" class="shrink-0">
+                  <polygon points="56,10 98,82 14,82" stroke="#3E484F" stroke-width="1"/>
+                  <polygon points="56,28 82,73 30,73" stroke="#3E484F" stroke-width="1" stroke-dasharray="2 2"/>
+                  <line x1="56" y1="54" x2="56" y2="10" stroke="#3E484F" stroke-width="1"/>
+                  <line x1="56" y1="54" x2="98" y2="82" stroke="#3E484F" stroke-width="1"/>
+                  <line x1="56" y1="54" x2="14" y2="82" stroke="#3E484F" stroke-width="1"/>
+                  <!-- Data Polygon: High Potencial (top), Low Custo (bottom-right), Medium Esforço (bottom-left) -->
+                  <polygon points="56,15 88,76 34,68" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.5"/>
+                  <circle cx="56" cy="15" r="3" fill="#8ED5FF"/>
+                  <circle cx="88" cy="76" r="3" fill="#4EDEA3"/>
+                  <circle cx="34" cy="68" r="3" fill="#FFB95F"/>
+                </svg>
+
+                <!-- Segmented Gauges -->
+                <div class="flex-1 flex flex-col gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Potencial</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Alto • 9/10</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1">
+                      <span class="h-1.5 rounded-sm bg-primary-container"></span>
+                      <span class="h-1.5 rounded-sm bg-primary-container"></span>
+                      <span class="h-1.5 rounded-sm bg-primary-container"></span>
+                      <span class="h-1.5 rounded-sm bg-primary-container"></span>
+                      <span class="h-1.5 rounded-sm bg-primary/40"></span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Esforço</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">Médio • 5/10</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1">
+                      <span class="h-1.5 rounded-sm bg-warning"></span>
+                      <span class="h-1.5 rounded-sm bg-warning"></span>
+                      <span class="h-1.5 rounded-sm bg-warning/50"></span>
+                      <span class="h-1.5 rounded-sm bg-surface-container-highest"></span>
+                      <span class="h-1.5 rounded-sm bg-surface-container-highest"></span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Custo</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">Baixo • R$ 0</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1">
+                      <span class="h-1.5 rounded-sm bg-success"></span>
+                      <span class="h-1.5 rounded-sm bg-surface-container-highest"></span>
+                      <span class="h-1.5 rounded-sm bg-surface-container-highest"></span>
+                      <span class="h-1.5 rounded-sm bg-surface-container-highest"></span>
+                      <span class="h-1.5 rounded-sm bg-surface-container-highest"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 Suggested Next Steps -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">3 próximos passos recomendados</span>
+
+                <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-start justify-between gap-gutter-md hover:border-primary/40 transition-colors duration-state-change">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-1.5 shrink-0" aria-hidden="true"></span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Validar o título com uma enquete nos Stories antes de diagramar o PDF.</p>
+                  </div>
+                  <button type="button" class="shrink-0 rounded-sm bg-primary/15 text-primary border border-primary/30 px-2.5 py-1 font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    + Passo
+                  </button>
+                </div>
+
+                <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-start justify-between gap-gutter-md hover:border-primary/40 transition-colors duration-state-change">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-1.5 shrink-0" aria-hidden="true"></span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Incluir bônus com 10 prompts de atendimento para WhatsApp Business.</p>
+                  </div>
+                  <button type="button" class="shrink-0 rounded-sm bg-primary/15 text-primary border border-primary/30 px-2.5 py-1 font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    + Passo
+                  </button>
+                </div>
+
+                <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-start justify-between gap-gutter-md hover:border-primary/40 transition-colors duration-state-change">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary-container mt-1.5 shrink-0" aria-hidden="true"></span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Usar um corte do capítulo 2 como gancho de vídeo curto no TikTok.</p>
+                  </div>
+                  <button type="button" class="shrink-0 rounded-sm bg-primary/15 text-primary border border-primary/30 px-2.5 py-1 font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    + Passo
+                  </button>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <!-- Modal Footer -->
+        <footer class="flex items-center justify-between px-gutter-xl py-gutter-lg border-t border-outline-variant bg-surface-container-low">
+          <button type="button" class="inline-flex items-center gap-1.5 rounded-sm text-danger hover:bg-danger/10 px-3 py-1.5 font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-md">Arquivar cartão</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-md">
+            <button
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              type="button"
+              class="inline-flex items-center justify-center rounded-sm bg-surface-container-high text-on-surface border border-outline-variant px-4 py-2 font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change"
+            >
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              class="inline-flex items-center justify-center rounded-sm bg-primary-container text-on-primary-container px-4 py-2 font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change"
+            >
+              <span data-design-text-token="label-lg">Salvar alterações</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

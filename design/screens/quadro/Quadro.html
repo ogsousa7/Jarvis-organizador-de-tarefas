@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadro — JARVIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hud-dot-grid {
+      background-image: radial-gradient(rgba(142, 213, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Shared Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark (Arc Reactor CSS shape) -->
+        <div class="flex items-center gap-gutter-md px-gutter-sm pt-gutter-xs">
+          <div class="w-9 h-9 rounded-full border-2 border-primary flex items-center justify-center bg-primary/10 shrink-0" aria-hidden="true">
+            <div class="w-4 h-4 rounded-full border border-primary bg-primary-container"></div>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-none">JARVIS</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Organizador</span>
+          </div>
+        </div>
+
+        <!-- Primary Nav -->
+        <nav aria-label="Navegação principal" class="flex flex-col gap-gutter-xs">
+          <a href="../quadro/Quadro.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-primary/15 text-primary border border-primary/40">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Quadro</span>
+          </a>
+          <a href="../objetivos/Objetivos.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Objetivos</span>
+          </a>
+          <a href="../painel/Painel.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Painel</span>
+          </a>
+          <a href="#foco" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Foco</span>
+          </a>
+          <a href="#configuracoes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Configurações</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile & Telemetry Status -->
+      <div class="pt-gutter-lg border-t border-outline-variant flex items-center gap-gutter-md px-gutter-xs">
+        <div class="w-9 h-9 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">EL</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elias</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">HUD Ativo</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col gap-gutter-lg p-page-margin hud-dot-grid">
+
+      <!-- Page Header + Captura Rápida -->
+      <header class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Quadro</h1>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-primary/10 border border-primary/30 px-2.5 py-1 rounded-sm tabular-nums">9 cartões ativos</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Núcleo JARVIS sincronizado</span>
+          </div>
+        </div>
+
+        <!-- Captura Rápida Focal Bar (Listening State Active) -->
+        <section aria-label="Captura rápida" class="rounded-lg bg-surface-container border border-primary/50 p-gutter-md flex items-center gap-gutter-lg">
+          <!-- Bespoke Inline SVG JARVIS Core Indicator -->
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+              <circle cx="18" cy="18" r="16" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <circle cx="18" cy="18" r="11" stroke="#8ED5FF" stroke-width="1.5"/>
+              <circle cx="18" cy="18" r="5" fill="#38BDF8"/>
+              <path d="M18 2V6M18 30V34M2 18H6M30 18H34" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Captura rápida</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Voz ou texto</span>
+            </div>
+          </div>
+
+          <div class="h-8 w-px bg-outline-variant shrink-0" aria-hidden="true"></div>
+
+          <label class="flex-1 min-w-0 flex items-center">
+            <span class="sr-only">Fale ou escreva uma ideia</span>
+            <input
+              type="text"
+              placeholder="Fale ou escreva uma ideia, JARVIS organiza…"
+              class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0 focus:outline-none"
+            >
+          </label>
+
+          <!-- Inline SVG Audio Waveform Visualization -->
+          <div class="flex items-center gap-gutter-md px-gutter-md py-1.5 rounded-sm bg-surface-container-lowest border border-primary/30 shrink-0">
+            <svg width="96" height="24" viewBox="0 0 96 24" fill="none" aria-hidden="true">
+              <rect x="2" y="9" width="3" height="6" rx="1.5" fill="#38BDF8" fill-opacity="0.5"/>
+              <rect x="8" y="6" width="3" height="12" rx="1.5" fill="#38BDF8" fill-opacity="0.75"/>
+              <rect x="14" y="3" width="3" height="18" rx="1.5" fill="#8ED5FF"/>
+              <rect x="20" y="7" width="3" height="10" rx="1.5" fill="#38BDF8" fill-opacity="0.8"/>
+              <rect x="26" y="2" width="3" height="20" rx="1.5" fill="#38BDF8"/>
+              <rect x="32" y="5" width="3" height="14" rx="1.5" fill="#8ED5FF"/>
+              <rect x="38" y="8" width="3" height="8" rx="1.5" fill="#38BDF8" fill-opacity="0.6"/>
+              <rect x="44" y="4" width="3" height="16" rx="1.5" fill="#38BDF8"/>
+              <rect x="50" y="1" width="3" height="22" rx="1.5" fill="#8ED5FF"/>
+              <rect x="56" y="6" width="3" height="12" rx="1.5" fill="#38BDF8"/>
+              <rect x="62" y="3" width="3" height="18" rx="1.5" fill="#8ED5FF"/>
+              <rect x="68" y="7" width="3" height="10" rx="1.5" fill="#38BDF8" fill-opacity="0.75"/>
+              <rect x="74" y="5" width="3" height="14" rx="1.5" fill="#38BDF8"/>
+              <rect x="80" y="8" width="3" height="8" rx="1.5" fill="#38BDF8" fill-opacity="0.6"/>
+              <rect x="86" y="10" width="3" height="4" rx="1.5" fill="#38BDF8" fill-opacity="0.45"/>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Ouvindo…</span>
+          </div>
+
+          <!-- Microphone Button (Listening state) -->
+          <button
+            data-component-id="button-icon-listening"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Parar gravação de voz"
+            aria-pressed="true"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container ring-4 ring-primary/30 hover:bg-primary transition-colors duration-state-change shrink-0"
+          >
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">mic</span>
+          </button>
+
+          <!-- Organizar com IA Button -->
+          <button
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-sm bg-primary-container text-on-primary-container px-4 py-2 font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Organizar com IA</span>
+          </button>
+        </section>
+
+        <!-- Filters Row -->
+        <section aria-label="Filtros do quadro" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Search -->
+            <div class="relative flex items-center w-64">
+              <span aria-hidden="true" class="material-symbols-outlined text-outline text-headline-sm absolute left-3 pointer-events-none">search</span>
+              <input
+                type="search"
+                aria-label="Buscar cartões"
+                placeholder="Buscar ideias ou tarefas…"
+                class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant pl-10 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              >
+            </div>
+
+            <!-- Category Chips -->
+            <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center rounded-sm bg-primary/15 text-primary border border-primary/40 px-3 py-1.5 font-label text-label-md">
+              <span data-design-text-token="label-md">Todas</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant px-3 py-1.5 font-label text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Conteúdo/Vídeo</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant px-3 py-1.5 font-label text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Produto Digital</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant px-3 py-1.5 font-label text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Estudos</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant px-3 py-1.5 font-label text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Negócio</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant px-3 py-1.5 font-label text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Pessoal</span>
+            </button>
+          </div>
+
+          <!-- Tag & Goal Filters -->
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant px-3 py-1.5 font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">label</span>
+              <span data-design-text-token="label-md">Tag: Todas</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">expand_more</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant px-3 py-1.5 font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">flag</span>
+              <span data-design-text-token="label-md">Objetivo: Todos</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </section>
+      </header>
+
+      <!-- Kanban Columns Grid -->
+      <section aria-label="Colunas do quadro Kanban" class="grid grid-cols-4 gap-gutter-lg flex-1 items-start">
+
+        <!-- Column 1: Ideia -->
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ideia</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-outline-variant px-2 py-0.5 rounded-sm tabular-nums">3</span>
+          </div>
+
+          <!-- Card: Landing page do Independência Digital -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Negócio</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning bg-warning/10 px-2 py-0.5 rounded-sm">Média</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Landing page do Independência Digital</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-balance">Página de captura enxuta com promessa clara e prova social de alunos.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#funil</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#copy</span>
+            </div>
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1/6 tarefas</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">17%</span>
+              </div>
+              <div class="w-full h-1 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-1/6 bg-primary-container rounded-full"></div>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant pt-0.5">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">flag</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Lançar primeiro produto low ticket</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Roteiro agente n8n -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Conteúdo/Vídeo</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success bg-success/10 px-2 py-0.5 rounded-sm">Baixa</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Série: Bot de atendimento no WhatsApp</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mostrar fluxo em 3 cortes rápidos para atrair donos de delivery.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#youtube-shorts</span>
+            </div>
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0/3 tarefas</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">0%</span>
+              </div>
+              <div class="w-full h-1 rounded-full bg-surface-container-highest overflow-hidden"></div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant pt-0.5">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">flag</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Postar 30 vídeos em 60 dias</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Rotina treino -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Pessoal</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success bg-success/10 px-2 py-0.5 rounded-sm">Baixa</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ajustar blocos de sono e academia</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Treinar às 7h antes dos blocos de estudo e gravação.</p>
+            <div class="pt-2 border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1/2 tarefas</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">50%</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Column 2: Validando -->
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Validando</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-outline-variant px-2 py-0.5 rounded-sm tabular-nums">2</span>
+          </div>
+
+          <!-- Card: Ebook low ticket sobre automação com IA -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Produto Digital</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger bg-danger/10 px-2 py-0.5 rounded-sm">Alta</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ebook low ticket sobre automação com IA</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Guia prático de R$ 27 com 15 fluxos prontos para autônomos.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#low-ticket</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#ia</span>
+            </div>
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2/5 tarefas</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">40%</span>
+              </div>
+              <div class="w-full h-1 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-2/5 bg-primary-container rounded-full"></div>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant pt-0.5">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">flag</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Lançar primeiro produto low ticket</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Checklist de oferta -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Negócio</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning bg-warning/10 px-2 py-0.5 rounded-sm">Média</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Testar gancho de 3 segundos no Reels</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Comparar retenção entre abertura com pergunta vs demonstração.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#retencao</span>
+            </div>
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1/3 tarefas</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">33%</span>
+              </div>
+              <div class="w-full h-1 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-1/3 bg-primary-container rounded-full"></div>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant pt-0.5">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">flag</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Postar 30 vídeos em 60 dias</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Column 3: Em execução -->
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-primary-container" aria-hidden="true"></span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Em execução</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-sm tabular-nums">2</span>
+          </div>
+
+          <!-- Card: Vídeo 5 ferramentas de IA -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Conteúdo/Vídeo</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger bg-danger/10 px-2 py-0.5 rounded-sm">Alta</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vídeo: 5 ferramentas de IA para pequenos negócios</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gravar tela com B-roll gerado por IA e legenda dinâmica no CapCut.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#tiktok</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#reels</span>
+            </div>
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3/5 tarefas</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">60%</span>
+              </div>
+              <div class="w-full h-1 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-3/5 bg-primary-container rounded-full"></div>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant pt-0.5">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">flag</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Postar 30 vídeos em 60 dias</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Estudar deque e filas em Python -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Estudos</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger bg-danger/10 px-2 py-0.5 rounded-sm">Alta</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Estudar deque e filas em Python</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Resolver 4 exercícios de collections.deque e complexidade O(1).</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#python</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#estruturas</span>
+            </div>
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2/4 tarefas</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">50%</span>
+              </div>
+              <div class="w-full h-1 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-1/2 bg-primary-container rounded-full"></div>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant pt-0.5">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">flag</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Concluir Aula 002 de Python</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Column 4: Concluído -->
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Concluído</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success bg-success/10 border border-success/30 px-2 py-0.5 rounded-sm tabular-nums">2</span>
+          </div>
+
+          <!-- Card: Criar perfil no TikTok focado em IA -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Conteúdo/Vídeo</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success bg-success/10 px-2 py-0.5 rounded-sm">Concluído</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Criar perfil no TikTok focado em IA</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Handle definido, bio com CTA e link rastreável configurado.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#tiktok</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">#branding</span>
+            </div>
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">4/4 tarefas</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">100%</span>
+              </div>
+              <div class="w-full h-1 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-full bg-success rounded-full"></div>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant pt-0.5">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">flag</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Postar 30 vídeos em 60 dias</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Configurar checkout -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-sm">Negócio</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success bg-success/10 px-2 py-0.5 rounded-sm">Concluído</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Definir nome e identidade do projeto</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Paleta escura e posicionamento voltado a jovens criadores.</p>
+            <div class="pt-2 border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">3/3 tarefas</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">100%</span>
+            </div>
+          </article>
+        </div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>
