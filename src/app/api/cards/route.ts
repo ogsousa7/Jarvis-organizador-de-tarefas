@@ -6,6 +6,7 @@ import {
   ok,
   parseJsonBody,
 } from "@/lib/api-response";
+import { serializeCard } from "@/lib/serializers";
 import { cardFiltersSchema, createCardSchema } from "@/features/cards/schemas";
 import { createCard, listCards } from "@/features/cards/service";
 
@@ -34,7 +35,7 @@ export async function GET(request: NextRequest) {
     }
 
     const cards = await listCards(result.data);
-    return ok(cards);
+    return ok(cards.map(serializeCard));
   } catch (error) {
     return handleApiError(error);
   }
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
     }
 
     const card = await createCard(result.data);
-    return created(card);
+    return created(serializeCard(card));
   } catch (error) {
     return handleApiError(error);
   }

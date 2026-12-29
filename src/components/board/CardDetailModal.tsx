@@ -7,6 +7,8 @@ import {
   FileEdit,
   Loader2,
   Plus,
+  RefreshCw,
+  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -21,6 +23,8 @@ import { apiRequest, ApiClientError } from "@/lib/api-client";
 import { CARD_PRIORITY_META, CARD_STATUS_LABELS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type {
+  AiInsightSource,
+  CardAiInsightDTO,
   CardDTO,
   CardPriority,
   CardStatus,
@@ -28,6 +32,70 @@ import type {
   GoalDTO,
   TaskDTO,
 } from "@/types/domain";
+
+interface AnalyzeCardApiResponse {
+  insight: CardAiInsightDTO;
+  source: AiInsightSource;
+}
+
+const SCORE_LEVEL_LABELS: Record<number, string> = {
+  1: "Muito baixo",
+  2: "Baixo",
+  3: "Médio",
+  4: "Alto",
+  5: "Muito alto",
+};
+
+function normalizeStepKey(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
+function getRadarCoordinates(
+  potential: number,
+  cost: number,
+  effort: number,
+): {
+  potentialPoint: [number, number];
+  costPoint: [number, number];
+  effortPoint: [number, number];
+  polygonPoints: string;
+} {
+  const cx = 56;
+  const cy = 54;
+  const scale = (score: number) => {
+    const clamped = Math.max(1, Math.min(5, score));
+    return 0.22 + (clamped / 5) * 0.78;
+  };
+
+  const pScale = scale(potential);
+  const cScale = scale(cost);
+  const eScale = scale(effort);
+
+  const potentialPoint: [number, number] = [
+    Math.round(cx + 0 * pScale),
+    Math.round(cy + (10 - cy) * pScale),
+  ];
+  const costPoint: [number, number] = [
+    Math.round(cx + (98 - cx) * cScale),
+    Math.round(cy + (82 - cy) * cScale),
+  ];
+  const effortPoint: [number, number] = [
+    Math.round(cx + (14 - cx) * eScale),
+    Math.round(cy + (82 - cy) * eScale),
+  ];
+
+  const polygonPoints = [
+    `${potentialPoint[0]},${potentialPoint[1]}`,
+    `${costPoint[0]},${costPoint[1]}`,
+    `${effortPoint[0]},${effortPoint[1]}`,
+  ].join(" ");
+
+  return { potentialPoint, costPoint, effortPoint, polygonPoints };
+}
 
 export interface CardDetailModalProps {
   card: CardDTO | null;
@@ -39,6 +107,7 @@ export interface CardDetailModalProps {
     cardId: string,
     updater: (prevTasks: TaskDTO[]) => TaskDTO[],
   ) => void;
+  onCardInsightUpdated: (cardId: string, insight: CardAiInsightDTO) => void;
   onCardDeleted: (cardId: string) => void;
 }
 
@@ -49,6 +118,7 @@ export function CardDetailModal({
   onClose,
   onCardUpdated,
   onCardTasksChanged,
+  onCardInsightUpdated,
   onCardDeleted,
 }: CardDetailModalProps) {
   return (
@@ -68,6 +138,7 @@ export function CardDetailModal({
           onClose={onClose}
           onCardUpdated={onCardUpdated}
           onCardTasksChanged={onCardTasksChanged}
+          onCardInsightUpdated={onCardInsightUpdated}
           onCardDeleted={onCardDeleted}
         />
       ) : null}
@@ -85,6 +156,7 @@ interface CardDetailFormProps {
     cardId: string,
     updater: (prevTasks: TaskDTO[]) => TaskDTO[],
   ) => void;
+  onCardInsightUpdated: (cardId: string, insight: CardAiInsightDTO) => void;
   onCardDeleted: (cardId: string) => void;
 }
 
@@ -95,6 +167,7 @@ function CardDetailForm({
   onClose,
   onCardUpdated,
   onCardTasksChanged,
+  onCardInsightUpdated,
   onCardDeleted,
 }: CardDetailFormProps) {
   const { toast } = useToast();
@@ -117,9 +190,19 @@ function CardDetailForm({
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [busyTaskIds, setBusyTaskIds] = useState<Set<string>>(new Set());
 
+  const [aiInsight, setAiInsight] = useState<CardAiInsightDTO | null>(
+    card.aiInsight,
+  );
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [addingStepKey, setAddingStepKey] = useState<string | null>(null);
+
   const [isSaving, setIsSaving] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const existingTaskKeys = new Set(
+    tasks.map((task) => normalizeStepKey(task.title)),
+  );
 
   const totalTasks = tasks.length;
   const doneTasks = tasks.filter((task) => task.done).length;
@@ -345,6 +428,88 @@ function CardDetailForm({
       });
     }
   };
+
+  const handleAnalyzeWithJarvis = async () => {
+    if (isAnalyzing || isDeleting) {
+      return;
+    }
+
+    setIsAnalyzing(true);
+    try {
+      const response = await apiRequest<AnalyzeCardApiResponse>(
+        `/api/ai/cards/${card.id}/analyze`,
+        {
+          method: "POST",
+        },
+      );
+      setAiInsight(response.insight);
+      onCardInsightUpdated(card.id, response.insight);
+      toast({
+        variant: "success",
+        title:
+          response.source === "GEMINI"
+            ? "Análise atualizada via Gemini API"
+            : "Análise atualizada no Modo Local",
+        description:
+          response.source === "GEMINI"
+            ? "Notas de Potencial, Esforço, Custo e próximos passos atualizados."
+            : "Avaliação gerada pelo motor tático local. Adicione GEMINI_API_KEY no .env.local para usar o Gemini.",
+      });
+    } catch (error) {
+      toast({
+        variant: "error",
+        title: "Não foi possível analisar o cartão",
+        description:
+          error instanceof ApiClientError
+            ? error.message
+            : "Tente novamente em alguns instantes.",
+      });
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const handleAddSuggestedStep = async (stepTitle: string) => {
+    const stepKey = normalizeStepKey(stepTitle);
+    if (addingStepKey !== null || existingTaskKeys.has(stepKey)) {
+      return;
+    }
+
+    setAddingStepKey(stepKey);
+    try {
+      const createdTask = await apiRequest<TaskDTO>(
+        `/api/cards/${card.id}/tasks`,
+        {
+          method: "POST",
+          body: JSON.stringify({ title: stepTitle.trim(), done: false }),
+        },
+      );
+      applyTasksUpdate((prev) => [...prev, createdTask]);
+      toast({
+        variant: "success",
+        title: "Passo adicionado ao checklist",
+      });
+    } catch (error) {
+      toast({
+        variant: "error",
+        title: "Erro ao adicionar passo sugerido",
+        description:
+          error instanceof ApiClientError
+            ? error.message
+            : "Tente novamente em alguns instantes.",
+      });
+    } finally {
+      setAddingStepKey(null);
+    }
+  };
+
+  const radar = aiInsight
+    ? getRadarCoordinates(
+        aiInsight.potential,
+        aiInsight.cost,
+        aiInsight.effort,
+      )
+    : getRadarCoordinates(3, 2, 2);
 
   return (
     <form onSubmit={handleSaveCard} className="flex flex-col min-h-0 flex-1">
@@ -679,151 +844,345 @@ function CardDetailForm({
           </section>
         </div>
 
-        {/* Right Column: Sugestões do JARVIS (Phase 4 Preview HUD) */}
+        {/* Right Column: Sugestões do JARVIS (Active AI Telemetry HUD) */}
         <aside className="lg:col-span-5 flex flex-col gap-4">
-          <section className="rounded-md bg-surface-container-low border border-primary/35 p-4 flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2">
+          <section
+            aria-label="Sugestões do JARVIS"
+            className="rounded-md bg-surface-container-low border border-primary/35 p-4 flex flex-col gap-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <JarvisAvatar size={28} />
-                <h2 className="font-title text-[15px] font-semibold text-on-surface">
-                  Sugestões do JARVIS
-                </h2>
+                <JarvisAvatar size={28} active={isAnalyzing} />
+                <div className="flex flex-col">
+                  <h2 className="font-title text-[15px] font-semibold text-on-surface leading-tight">
+                    Sugestões do JARVIS
+                  </h2>
+                  {aiInsight ? (
+                    <span
+                      className={cn(
+                        "mt-1 inline-flex items-center self-start font-mono text-[11px] px-1.5 py-0.5 rounded-sm border",
+                        aiInsight.source === "GEMINI"
+                          ? "text-primary bg-primary/10 border-primary/30"
+                          : "text-warning bg-warning/10 border-warning/30",
+                      )}
+                    >
+                      {aiInsight.source === "GEMINI"
+                        ? "Gemini API"
+                        : "Modo Local"}
+                    </span>
+                  ) : null}
+                </div>
               </div>
-              <span className="font-mono text-[11px] text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-sm">
-                Ativo na Fase 4 (Gemini API)
-              </span>
-            </div>
 
-            {/* Tactical Radar SVG + Segmented Precision Gauges */}
-            <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-3.5 flex flex-col sm:flex-row items-center gap-4 opacity-85">
-              <svg
-                width="104"
-                height="96"
-                viewBox="0 0 112 104"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
+              <Button
+                type="button"
+                variant={aiInsight ? "secondary" : "primary"}
+                size="sm"
+                onClick={() => void handleAnalyzeWithJarvis()}
+                disabled={isAnalyzing || isDeleting}
+                aria-busy={isAnalyzing}
               >
-                <polygon
-                  points="56,10 98,82 14,82"
-                  stroke="var(--jarvis-outline-variant)"
-                  strokeWidth="1"
-                />
-                <polygon
-                  points="56,28 82,73 30,73"
-                  stroke="var(--jarvis-outline-variant)"
-                  strokeWidth="1"
-                  strokeDasharray="2 2"
-                />
-                <line
-                  x1="56"
-                  y1="54"
-                  x2="56"
-                  y2="10"
-                  stroke="var(--jarvis-outline-variant)"
-                  strokeWidth="1"
-                />
-                <line
-                  x1="56"
-                  y1="54"
-                  x2="98"
-                  y2="82"
-                  stroke="var(--jarvis-outline-variant)"
-                  strokeWidth="1"
-                />
-                <line
-                  x1="56"
-                  y1="54"
-                  x2="14"
-                  y2="82"
-                  stroke="var(--jarvis-outline-variant)"
-                  strokeWidth="1"
-                />
-                <polygon
-                  points="56,24 80,72 34,70"
-                  fill="var(--jarvis-primary-container)"
-                  fillOpacity="0.18"
-                  stroke="var(--jarvis-primary-container)"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 2"
-                />
-                <circle cx="56" cy="24" r="3" fill="var(--jarvis-primary)" />
-                <circle cx="80" cy="72" r="3" fill="var(--jarvis-success)" />
-                <circle cx="34" cy="70" r="3" fill="var(--jarvis-warning)" />
-              </svg>
+                {isAnalyzing ? (
+                  <Loader2
+                    className="h-3.5 w-3.5 animate-spin"
+                    aria-hidden="true"
+                  />
+                ) : aiInsight ? (
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>
+                  {isAnalyzing
+                    ? "Analisando…"
+                    : aiInsight
+                      ? "Reanalisar"
+                      : "Analisar com JARVIS"}
+                </span>
+              </Button>
+            </div>
 
-              <div className="flex-1 w-full flex flex-col gap-3">
-                {/* Potencial */}
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-on-surface-variant">
-                      Potencial
-                    </span>
-                    <span className="font-mono text-xs text-outline tabular-nums">
-                      Aguardando IA
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-5 gap-1">
-                    <span className="h-1.5 rounded-sm bg-primary/35" />
-                    <span className="h-1.5 rounded-sm bg-primary/35" />
-                    <span className="h-1.5 rounded-sm bg-primary/20" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
+            {aiInsight ? (
+              <>
+                {/* Tactical Radar SVG + Real Segmented Precision Gauges */}
+                <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-3.5 flex flex-col sm:flex-row items-center gap-4">
+                  <svg
+                    width="112"
+                    height="104"
+                    viewBox="0 0 112 104"
+                    fill="none"
+                    role="img"
+                    aria-label={`Radar tático: Potencial ${aiInsight.potential} de 5, Esforço ${aiInsight.effort} de 5, Custo ${aiInsight.cost} de 5`}
+                    className="shrink-0"
+                  >
+                    <polygon
+                      points="56,10 98,82 14,82"
+                      stroke="var(--jarvis-outline-variant)"
+                      strokeWidth="1"
+                    />
+                    <polygon
+                      points="56,28 82,73 30,73"
+                      stroke="var(--jarvis-outline-variant)"
+                      strokeWidth="1"
+                      strokeDasharray="2 2"
+                    />
+                    <line
+                      x1="56"
+                      y1="54"
+                      x2="56"
+                      y2="10"
+                      stroke="var(--jarvis-outline-variant)"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="56"
+                      y1="54"
+                      x2="98"
+                      y2="82"
+                      stroke="var(--jarvis-outline-variant)"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="56"
+                      y1="54"
+                      x2="14"
+                      y2="82"
+                      stroke="var(--jarvis-outline-variant)"
+                      strokeWidth="1"
+                    />
+                    <polygon
+                      points={radar.polygonPoints}
+                      fill="var(--jarvis-primary-container)"
+                      fillOpacity="0.22"
+                      stroke="var(--jarvis-primary-container)"
+                      strokeWidth="1.5"
+                    />
+                    <circle
+                      cx={radar.potentialPoint[0]}
+                      cy={radar.potentialPoint[1]}
+                      r="3.2"
+                      fill="var(--jarvis-primary)"
+                    />
+                    <circle
+                      cx={radar.costPoint[0]}
+                      cy={radar.costPoint[1]}
+                      r="3.2"
+                      fill="var(--jarvis-success)"
+                    />
+                    <circle
+                      cx={radar.effortPoint[0]}
+                      cy={radar.effortPoint[1]}
+                      r="3.2"
+                      fill="var(--jarvis-warning)"
+                    />
+                    <text
+                      x="56"
+                      y="8"
+                      textAnchor="middle"
+                      fill="var(--jarvis-outline)"
+                      fontSize="8"
+                      fontFamily="monospace"
+                    >
+                      POT
+                    </text>
+                    <text
+                      x="101"
+                      y="96"
+                      textAnchor="end"
+                      fill="var(--jarvis-outline)"
+                      fontSize="8"
+                      fontFamily="monospace"
+                    >
+                      CUS
+                    </text>
+                    <text
+                      x="11"
+                      y="96"
+                      textAnchor="start"
+                      fill="var(--jarvis-outline)"
+                      fontSize="8"
+                      fontFamily="monospace"
+                    >
+                      ESF
+                    </text>
+                  </svg>
+
+                  <div className="flex-1 w-full flex flex-col gap-3">
+                    {/* Potencial */}
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-on-surface-variant">
+                          Potencial
+                        </span>
+                        <span className="font-mono text-xs text-primary tabular-nums">
+                          {aiInsight.potential}/5 ·{" "}
+                          {SCORE_LEVEL_LABELS[aiInsight.potential] ?? "Médio"}
+                        </span>
+                      </div>
+                      <div
+                        className="grid grid-cols-5 gap-1"
+                        aria-hidden="true"
+                      >
+                        {[1, 2, 3, 4, 5].map((step) => (
+                          <span
+                            key={step}
+                            className={cn(
+                              "h-1.5 rounded-sm transition-colors",
+                              step <= aiInsight.potential
+                                ? "bg-primary-container"
+                                : "bg-surface-container-highest",
+                            )}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Esforço */}
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-on-surface-variant">
+                          Esforço
+                        </span>
+                        <span className="font-mono text-xs text-warning tabular-nums">
+                          {aiInsight.effort}/5 ·{" "}
+                          {SCORE_LEVEL_LABELS[aiInsight.effort] ?? "Médio"}
+                        </span>
+                      </div>
+                      <div
+                        className="grid grid-cols-5 gap-1"
+                        aria-hidden="true"
+                      >
+                        {[1, 2, 3, 4, 5].map((step) => (
+                          <span
+                            key={step}
+                            className={cn(
+                              "h-1.5 rounded-sm transition-colors",
+                              step <= aiInsight.effort
+                                ? "bg-warning"
+                                : "bg-surface-container-highest",
+                            )}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Custo */}
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-on-surface-variant">
+                          Custo
+                        </span>
+                        <span className="font-mono text-xs text-success tabular-nums">
+                          {aiInsight.cost}/5 ·{" "}
+                          {SCORE_LEVEL_LABELS[aiInsight.cost] ?? "Médio"}
+                        </span>
+                      </div>
+                      <div
+                        className="grid grid-cols-5 gap-1"
+                        aria-hidden="true"
+                      >
+                        {[1, 2, 3, 4, 5].map((step) => (
+                          <span
+                            key={step}
+                            className={cn(
+                              "h-1.5 rounded-sm transition-colors",
+                              step <= aiInsight.cost
+                                ? "bg-success"
+                                : "bg-surface-container-highest",
+                            )}
+                          />
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Esforço */}
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-on-surface-variant">
-                      Esforço
-                    </span>
-                    <span className="font-mono text-xs text-outline tabular-nums">
-                      Aguardando IA
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-5 gap-1">
-                    <span className="h-1.5 rounded-sm bg-warning/40" />
-                    <span className="h-1.5 rounded-sm bg-warning/25" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
-                  </div>
+                {/* Tactical Summary */}
+                <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-3.5 flex flex-col gap-1.5">
+                  <span className="font-mono text-[11px] uppercase tracking-wide text-primary">
+                    Leitura tática
+                  </span>
+                  <p className="text-xs text-on-surface leading-relaxed">
+                    {aiInsight.summary}
+                  </p>
                 </div>
 
-                {/* Custo */}
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between">
+                {/* Suggested Next Steps */}
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-medium text-on-surface-variant">
-                      Custo
+                      Próximos passos sugeridos
                     </span>
-                    <span className="font-mono text-xs text-outline tabular-nums">
-                      Aguardando IA
+                    <span className="font-mono text-[11px] text-outline tabular-nums">
+                      {aiInsight.suggestedSteps.length} ações
                     </span>
                   </div>
-                  <div className="grid grid-cols-5 gap-1">
-                    <span className="h-1.5 rounded-sm bg-success/40" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
-                    <span className="h-1.5 rounded-sm bg-surface-container-highest" />
-                  </div>
+
+                  <ul className="flex flex-col gap-2">
+                    {aiInsight.suggestedSteps.map((step, index) => {
+                      const stepKey = normalizeStepKey(step);
+                      const alreadyAdded = existingTaskKeys.has(stepKey);
+                      const isAddingThis = addingStepKey === stepKey;
+
+                      return (
+                        <li
+                          key={`${index}-${stepKey}`}
+                          className="rounded-sm bg-surface-container-lowest border border-outline-variant px-3 py-2.5 flex items-start justify-between gap-2.5"
+                        >
+                          <div className="flex items-start gap-2 min-w-0">
+                            <span className="font-mono text-[11px] text-primary tabular-nums mt-0.5 shrink-0">
+                              0{index + 1}
+                            </span>
+                            <span className="text-xs text-on-surface leading-relaxed break-words">
+                              {step}
+                            </span>
+                          </div>
+
+                          <Button
+                            type="button"
+                            variant={alreadyAdded ? "ghost" : "secondary"}
+                            size="sm"
+                            disabled={alreadyAdded || addingStepKey !== null}
+                            onClick={() => void handleAddSuggestedStep(step)}
+                            className={cn(
+                              "shrink-0 px-2 py-1 text-[11px]",
+                              alreadyAdded
+                                ? "text-success border border-success/30 bg-success/10"
+                                : "",
+                            )}
+                          >
+                            {isAddingThis ? (
+                              <Loader2
+                                className="h-3 w-3 animate-spin"
+                                aria-hidden="true"
+                              />
+                            ) : alreadyAdded ? (
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                            ) : (
+                              <Plus className="h-3 w-3" aria-hidden="true" />
+                            )}
+                            <span>
+                              {alreadyAdded ? "Adicionado" : "Adicionar"}
+                            </span>
+                          </Button>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
+              </>
+            ) : (
+              <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-4 flex flex-col gap-3">
+                <p className="text-xs font-medium text-on-surface">
+                  Nenhuma análise tática salva para este cartão
+                </p>
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  Acione o JARVIS para calcular Potencial, Esforço e Custo (1 a
+                  5), gerar uma leitura tática direta e sugerir 3 próximos
+                  passos prontos para adicionar ao checklist com um clique.
+                </p>
               </div>
-            </div>
-
-            {/* Phase 4 Tactical Explanation */}
-            <div className="rounded-sm bg-surface-container-lowest border border-outline-variant p-3.5 flex flex-col gap-2">
-              <p className="text-xs font-medium text-on-surface">
-                Análise tática automática em breve
-              </p>
-              <p className="text-xs text-on-surface-variant leading-relaxed">
-                Na Fase 4, o JARVIS conectado à Gemini API vai avaliar
-                automaticamente o esforço, custo e potencial desta ideia e
-                sugerir até 3 próximos passos acionáveis para adicionar ao
-                checklist com um clique.
-              </p>
-            </div>
+            )}
           </section>
         </aside>
       </div>

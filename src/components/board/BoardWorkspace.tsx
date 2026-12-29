@@ -19,11 +19,13 @@ import {
   BoardFilters,
   type BoardFilterState,
 } from "@/components/board/BoardFilters";
+import { BrainDumpModal } from "@/components/board/BrainDumpModal";
 import { CardDetailModal } from "@/components/board/CardDetailModal";
 import { KanbanCardSurface } from "@/components/board/KanbanCard";
 import { KanbanColumn } from "@/components/board/KanbanColumn";
 import {
   QuickCaptureBar,
+  type OrganizeWithAiPayload,
   type QuickCapturePayload,
 } from "@/components/board/QuickCaptureBar";
 import { Button } from "@/components/ui/Button";
@@ -33,12 +35,19 @@ import { useToast } from "@/components/ui/Toast";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
 import { KANBAN_COLUMNS } from "@/lib/constants";
 import type {
+  AiInsightSource,
+  CardAiInsightDTO,
   CardDTO,
   CardStatus,
   CategoryDTO,
   GoalDTO,
   TaskDTO,
 } from "@/types/domain";
+
+interface OrganizeIdeaApiResponse {
+  card: CardDTO;
+  source: AiInsightSource;
+}
 
 export interface BoardWorkspaceProps {
   initialCards: CardDTO[];
@@ -81,6 +90,29 @@ function reindexColumnPositions(cards: CardDTO[]): CardDTO[] {
     });
   }
   return next;
+}
+
+function prependCardsToIdea(
+  prevCards: CardDTO[],
+  newCards: CardDTO[],
+): CardDTO[] {
+  if (newCards.length === 0) {
+    return prevCards;
+  }
+
+  const offset = newCards.length;
+  const shiftedPrev = prevCards.map((card) =>
+    card.status === "IDEA"
+      ? { ...card, position: card.position + offset }
+      : card,
+  );
+  const positionedNew = newCards.map((card, index) => ({
+    ...card,
+    status: "IDEA" as const,
+    position: index,
+  }));
+
+  return reindexColumnPositions([...positionedNew, ...shiftedPrev]);
 }
 
 function parseColumnDropId(id: string): CardStatus | null {
@@ -130,6 +162,7 @@ export function BoardWorkspace({
     }
     return null;
   });
+  const [isBrainDumpOpen, setIsBrainDumpOpen] = useState(false);
 
   // Sync local state when Next.js <Activity> restores/updates server props
   const [prevInitialCards, setPrevInitialCards] = useState(initialCards);
@@ -320,6 +353,73 @@ export function BoardWorkspace({
     [toast],
   );
 
+  const handleOrganizeWithAi = useCallback(
+    async (payload: OrganizeWithAiPayload): Promise<boolean> => {
+      try {
+        const result = await apiRequest<OrganizeIdeaApiResponse>(
+          "/api/ai/organize",
+          {
+            method: "POST",
+            body: JSON.stringify(payload),
+          },
+        );
+
+        setCards((prev) => prependCardsToIdea(prev, [result.card]));
+
+        const categoryLabel = result.card.category?.name ?? "Sem categoria";
+        const tasksCount = result.card.tasks.length;
+        if (result.source === "GEMINI") {
+          toast({
+            variant: "success",
+            title: "Ideia organizada via Gemini API",
+            description: `"${result.card.title}" (${categoryLabel}, ${tasksCount} passos) adicionada no topo de Ideia.`,
+          });
+        } else {
+          toast({
+            variant: "info",
+            title: "Ideia organizada no Modo Tático Local",
+            description: `"${result.card.title}" (${categoryLabel}, ${tasksCount} passos) criada. Dica: adicione GEMINI_API_KEY no .env.local para usar a Gemini API.`,
+          });
+        }
+        return true;
+      } catch (error) {
+        toast({
+          variant: "error",
+          title: "Não foi possível organizar a ideia com IA",
+          description:
+            error instanceof ApiClientError
+              ? error.message
+              : "Verifique a conexão e tente novamente.",
+        });
+        return false;
+      }
+    },
+    [toast],
+  );
+
+  const handleBrainDumpCardsCreated = useCallback(
+    (createdCards: CardDTO[], source: AiInsightSource) => {
+      setCards((prev) => prependCardsToIdea(prev, createdCards));
+      const count = createdCards.length;
+      if (source === "GEMINI") {
+        toast({
+          variant: "success",
+          title: `${count} ${count === 1 ? "ideia organizada" : "ideias organizadas"} via Gemini API`,
+          description:
+            "Todos os cartões foram adicionados no topo da coluna Ideia com tags e próximos passos.",
+        });
+      } else {
+        toast({
+          variant: "info",
+          title: `${count} ${count === 1 ? "ideia organizada" : "ideias organizadas"} no Modo Tático Local`,
+          description:
+            "Cartões criados no topo de Ideia. Dica: adicione GEMINI_API_KEY no .env.local para ativar a Gemini API.",
+        });
+      }
+    },
+    [toast],
+  );
+
   const handleCardUpdated = useCallback((updated: CardDTO) => {
     setCards((prev) =>
       reindexColumnPositions(
@@ -327,6 +427,23 @@ export function BoardWorkspace({
       ),
     );
   }, []);
+
+  const handleCardInsightUpdated = useCallback(
+    (cardId: string, insight: CardAiInsightDTO) => {
+      setCards((prev) =>
+        prev.map((item) =>
+          item.id === cardId
+            ? {
+                ...item,
+                aiInsight: insight,
+                updatedAt: new Date().toISOString(),
+              }
+            : item,
+        ),
+      );
+    },
+    [],
+  );
 
   const handleCardTasksChanged = useCallback(
     (cardId: string, updater: (prevTasks: TaskDTO[]) => TaskDTO[]) => {
@@ -564,6 +681,8 @@ export function BoardWorkspace({
         <QuickCaptureBar
           categories={categories}
           onCreateCard={handleQuickCapture}
+          onOrganizeWithAi={handleOrganizeWithAi}
+          onOpenBrainDump={() => setIsBrainDumpOpen(true)}
         />
 
         {/* Filters Row */}
@@ -633,6 +752,14 @@ export function BoardWorkspace({
         </DndContext>
       )}
 
+      {/* Brain Dump Modal */}
+      <BrainDumpModal
+        open={isBrainDumpOpen}
+        onClose={() => setIsBrainDumpOpen(false)}
+        onCardsCreated={handleBrainDumpCardsCreated}
+        onSelectCard={(cardId) => setSelectedCardId(cardId)}
+      />
+
       {/* Card Detail Modal */}
       <CardDetailModal
         card={selectedCard}
@@ -641,6 +768,7 @@ export function BoardWorkspace({
         onClose={() => setSelectedCardId(null)}
         onCardUpdated={handleCardUpdated}
         onCardTasksChanged={handleCardTasksChanged}
+        onCardInsightUpdated={handleCardInsightUpdated}
         onCardDeleted={handleCardDeleted}
       />
     </div>

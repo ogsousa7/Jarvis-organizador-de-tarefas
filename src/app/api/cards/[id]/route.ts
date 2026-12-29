@@ -5,6 +5,7 @@ import {
   ok,
   parseJsonBody,
 } from "@/lib/api-response";
+import { serializeCard } from "@/lib/serializers";
 import { updateCardSchema } from "@/features/cards/schemas";
 import {
   deleteCard,
@@ -20,7 +21,7 @@ export async function GET(_request: Request, context: CardRouteContext) {
   try {
     const { id } = await context.params;
     const card = await getCardById(id);
-    return ok(card);
+    return ok(serializeCard(card));
   } catch (error) {
     return handleApiError(error);
   }
@@ -41,7 +42,7 @@ export async function PATCH(request: Request, context: CardRouteContext) {
     }
 
     const card = await updateCard(id, result.data);
-    return ok(card);
+    return ok(serializeCard(card));
   } catch (error) {
     return handleApiError(error);
   }

@@ -36,6 +36,8 @@ import {
   DELETE as deleteTaskRoute,
   PATCH as patchTaskRoute,
 } from "./tasks/[id]/route";
+import { POST as postAiOrganize } from "./ai/organize/route";
+import { GET as getAiStatus } from "./ai/status/route";
 
 function jsonRequest(url: string, method: string, body?: unknown): Request {
   return new Request(url, {
@@ -261,5 +263,59 @@ describe("API Route Handlers", () => {
     expect(await notFoundGoal.json()).toEqual({
       error: "Objetivo não encontrado",
     });
+  });
+
+  it("serializa aiInsight.suggestedSteps em GET /api/cards, GET /api/cards/[id] e PATCH /api/cards/[id]", async () => {
+    const statusRes = await getAiStatus();
+    expect(statusRes.status).toBe(200);
+
+    const organizeRes = await postAiOrganize(
+      jsonRequest("http://localhost/api/ai/organize", "POST", {
+        rawText:
+          "Gravar vídeo curto no TikTok mostrando o JARVIS organizando tarefas",
+      }),
+    );
+    expect(organizeRes.status).toBe(201);
+    const organized = (await organizeRes.json()) as {
+      card: { id: string; aiInsight: { suggestedSteps: string[] } | null };
+    };
+    expect(Array.isArray(organized.card.aiInsight?.suggestedSteps)).toBe(true);
+
+    const listRes = await getCards(new NextRequest("http://localhost/api/cards"));
+    expect(listRes.status).toBe(200);
+    const listed = (await listRes.json()) as Array<{
+      id: string;
+      aiInsight: Record<string, unknown> | null;
+    }>;
+    expect(listed).toHaveLength(1);
+    expect(Array.isArray(listed[0].aiInsight?.suggestedSteps)).toBe(true);
+    expect(listed[0].aiInsight?.suggestedStepsJson).toBeUndefined();
+
+    const getRes = await getCardRoute(
+      new Request(`http://localhost/api/cards/${organized.card.id}`),
+      { params: Promise.resolve({ id: organized.card.id }) },
+    );
+    expect(getRes.status).toBe(200);
+    const fetched = (await getRes.json()) as {
+      aiInsight: Record<string, unknown> | null;
+    };
+    expect(Array.isArray(fetched.aiInsight?.suggestedSteps)).toBe(true);
+    expect(fetched.aiInsight?.suggestedStepsJson).toBeUndefined();
+
+    const patchRes = await patchCardRoute(
+      jsonRequest(`http://localhost/api/cards/${organized.card.id}`, "PATCH", {
+        status: "VALIDATING",
+        position: 0,
+      }),
+      { params: Promise.resolve({ id: organized.card.id }) },
+    );
+    expect(patchRes.status).toBe(200);
+    const patched = (await patchRes.json()) as {
+      status: string;
+      aiInsight: Record<string, unknown> | null;
+    };
+    expect(patched.status).toBe("VALIDATING");
+    expect(Array.isArray(patched.aiInsight?.suggestedSteps)).toBe(true);
+    expect(patched.aiInsight?.suggestedStepsJson).toBeUndefined();
   });
 });
